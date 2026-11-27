@@ -166,20 +166,20 @@ export default function SearchClient() {
 				transition={{ duration: 0.3, ease: "easeOut" }}
 				className="w-full flex flex-col mb-8 border-b border-white/[0.08] pb-4"
 			>
-				<div className="flex items-center justify-between w-full">
-					<div className="flex items-center gap-4 flex-1">
-						<Search className="w-6 h-6 text-accent" />
+				<div className="flex items-center justify-between w-full gap-3">
+					<div className="flex min-w-0 items-center gap-4 flex-1">
+						<Search className="w-6 h-6 shrink-0 text-accent" />
 						<input
 							type="text"
 							value={searchQuery}
 							onChange={(e) => handleSearchChange(e.target.value)}
 							placeholder="Search movies, TV shows, directors, actors..."
-							className="w-full bg-transparent text-xl font-bold tracking-tight text-white placeholder-muted outline-none border-none"
+							className="w-full min-w-0 bg-transparent text-xl font-bold tracking-tight text-fg placeholder:text-fg-secondary outline-none border-none"
 						/>
 					</div>
 					<Link
 						href="/"
-						className="inline-flex items-center gap-1.5 p-2.5 sm:px-3.5 bg-surface hover:bg-surface-hover hover:text-accent text-fg-secondary border border-border rounded-xl transition-all cursor-pointer"
+						className="inline-flex shrink-0 items-center gap-1.5 p-2.5 sm:px-3.5 bg-surface hover:bg-surface-hover hover:text-accent text-fg-secondary border border-border rounded-xl transition-all cursor-pointer"
 						aria-label="Back to home"
 					>
 						<ArrowLeft className="w-5 h-5" />
