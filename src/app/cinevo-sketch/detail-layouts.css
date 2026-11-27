@@ -16,22 +16,23 @@ html[data-experience="cinevo-sketch"] [data-season-list] .season-card-clickable:
 html[data-experience="cinevo-sketch"] [data-season-list] .season-card-clickable:hover { background: color-mix(in srgb, var(--cs-note-yellow) 16%, transparent) !important; box-shadow: var(--cs-shadow); transform: none; }
 html[data-experience="cinevo-sketch"] [data-season-list] .season-card-clickable .aspect-\[2\/3\] { border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
 html[data-experience="cinevo-sketch"] [data-season-list] .episodes-expand { background: var(--cs-paper); border-top: 2px dashed var(--cs-ink-soft); }
-html[data-experience="cinevo-sketch"] [data-season-list] .group\/row { position: relative; margin-bottom: 10px; padding: 12px !important; background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none; transition: background var(--cs-fast) var(--cs-ease), color var(--cs-fast) var(--cs-ease); }
-html[data-experience="cinevo-sketch"] [data-season-list] .group\/row::after { display: none; }
-html[data-experience="cinevo-sketch"] [data-season-list] .group\/row:hover { background: color-mix(in srgb, var(--cs-note-yellow) 16%, transparent) !important; box-shadow: none; transform: none; }
-html[data-experience="cinevo-sketch"] [data-season-list] .group\/row:has(.now-playing-glow) { background: transparent !important; border-color: transparent !important; }
-html[data-experience="cinevo-sketch"] [data-season-list] .group\/row .aspect-video { border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
-html[data-experience="cinevo-sketch"] [data-season-list] .group\/row a[aria-label^="Play episode"] { width: 44px; height: 44px; color: var(--cs-ink); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); box-shadow: var(--cs-shadow-sm); }
-html[data-experience="cinevo-sketch"] [data-season-list] .group\/row a[aria-label^="Play episode"]:hover { color: var(--cs-paper); background: var(--cs-red-ink); border-color: var(--cs-red-ink); transform: rotate(-4deg) scale(1.04); }
+html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] { position: relative; margin-bottom: 10px; margin-inline: 0 !important; padding: 12px !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transition: background var(--cs-fast) var(--cs-ease), color var(--cs-fast) var(--cs-ease); }
+html[data-experience="cinevo-sketch"] [data-season-list] .now-playing-glow { animation: none !important; box-shadow: var(--cs-shadow-sm) !important; }
+html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row]::after { display: none !important; }
+html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row]:hover { background: transparent !important; box-shadow: none !important; transform: none !important; }
+html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row]:has(.now-playing-glow) { background: transparent !important; border-color: transparent !important; }
+html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] .aspect-video { border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
+html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] a[aria-label^="Play episode"] { width: 44px; height: 44px; color: var(--cs-ink); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); box-shadow: var(--cs-shadow-sm); }
+html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] a[aria-label^="Play episode"]:hover { color: var(--cs-paper); background: var(--cs-red-ink); border-color: var(--cs-red-ink); transform: rotate(-4deg) scale(1.04); }
 html[data-experience="cinevo-sketch"] [data-season-list] .bg-gold\/15 { color: var(--cs-ink); background: var(--cs-note-yellow); border-color: var(--cs-ink); }
 html[data-experience="cinevo-sketch"] [data-season-list] .bg-success\/15 { color: var(--cs-ink); background: var(--cs-note-green); border-color: var(--cs-ink); }
 html[data-experience="cinevo-sketch"] [data-season-list] .bg-white\/\[0\.05\] { color: var(--cs-pencil); background: var(--cs-paper); border-color: var(--cs-ink-soft); }
 html[data-experience="cinevo-sketch"] [data-season-list] .season-card-toggle:hover,
 html[data-experience="cinevo-sketch"] [data-season-list] .season-card-toggle:active { transform: none; box-shadow: none; }
-html[data-experience="cinevo-sketch"] [data-season-list] .group\/row button[aria-haspopup="dialog"] { min-height: 44px; border-radius: var(--cs-radius-sm); }
+html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] button[aria-haspopup="dialog"] { min-height: 44px; border-radius: var(--cs-radius-sm); }
 html[data-experience="cinevo-sketch"] [data-season-overlay] > div:first-child { background: color-mix(in srgb, var(--cs-ink) 72%, transparent); backdrop-filter: blur(4px); }
 html[data-experience="cinevo-sketch"] [data-season-overview] { color: var(--cs-ink); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-wob); box-shadow: var(--cs-shadow-lg); }
-html[data-experience="cinevo-sketch"] [data-season-overview] .bg-gradient-to-t { background: linear-gradient(to top, var(--cs-paper-2), transparent); }
+html[data-experience="cinevo-sketch"] [data-season-overview] .bg-gradient-to-t { display: none !important; }
 html[data-experience="cinevo-sketch"] [data-season-overview] .bg-accent-strong { color: var(--cs-ink); background: var(--cs-note-yellow); border: 1.5px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
 html[data-experience="cinevo-sketch"] [data-season-overview] h3 { color: var(--cs-ink); font-family: var(--font-heading), cursive; }
 html[data-experience="cinevo-sketch"] [data-season-overview] p { color: var(--cs-pencil); }

@@ -534,7 +534,7 @@ export default function SeasonList({
 											</div>
 
 											{/* Overview */}
-											<p className="text-xs sm:text-sm text-muted leading-relaxed italic line-clamp-3 mt-1">
+											<p className="text-xs sm:text-sm text-muted leading-relaxed italic mt-1">
 												{s.overview || "No overview available for this season."}
 											</p>
 										</div>
@@ -620,6 +620,7 @@ export default function SeasonList({
 															return (
 																<div
 																	key={ep.id}
+																	data-episode-row=""
 																	className={`ep-card-enter group/row flex items-center gap-4 py-3 rounded-xl transition-all duration-250 ${
 																		isCurrentPlaying
 																			? "bg-accent/[0.07] border border-accent/20 px-3 -mx-3"
@@ -705,9 +706,10 @@ export default function SeasonList({
 																			)}
 																		</div>
 																		{/* Overview — click opens popup */}
-																		<button
-																			type="button"
-																			className="block w-full text-left text-xs text-muted leading-relaxed line-clamp-2 cursor-pointer hover:text-fg-secondary transition-colors duration-150"
+																		<p
+																			role="button"
+																			tabIndex={0}
+																			className="m-0 block w-full text-left text-xs text-muted leading-relaxed line-clamp-2 cursor-pointer hover:text-fg-secondary transition-colors duration-150"
 																			title="Click to read full overview"
 																			aria-haspopup="dialog"
 																			aria-label={`Read full overview for episode ${ep.episode_number}`}
@@ -730,7 +732,7 @@ export default function SeasonList({
 																		>
 																			{ep.overview ||
 																				"No episode overview available."}
-																		</button>
+																		</p>
 																	</div>
 
 																	{/* Right: play circle */}
