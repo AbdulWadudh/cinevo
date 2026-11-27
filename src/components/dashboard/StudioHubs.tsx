@@ -50,7 +50,7 @@ const HUBS: HubItem[] = [
     glowColor: "rgba(168,85,247,0.5)", // Purple/Magenta glow
     logoText: "ANIMATION",
     tagline: "PORTAL",
-    bgGradient: "from-purple-600/20 to-purple-950/40",
+    bgGradient: "from-pink-600/20 to-pink-950/40",
   },
   {
     name: "Bollywood",
@@ -110,7 +110,7 @@ export default function StudioHubs() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="w-full px-6 md:px-12 mb-10 pt-4">
+      <section className="w-full px-6 md:px-12 mb-10 pt-4" data-sketch-hubs>
       <div className="mb-4">
         <h2 className="font-display text-lg md:text-xl font-bold tracking-tight text-fg">
           Studios & Brands

@@ -14,12 +14,13 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import type React from "react";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { loadMediaPageAction } from "@/app/actions/tmdb-actions";
 import TitleHoverCard from "@/components/hover/TitleHoverCard";
 import DecayBorder from "@/components/media/DecayBorder";
 import { useTrailer } from "@/components/TrailerProvider";
 import { FocusSection } from "@/components/tv/Focusable";
+import { useDialogFocus } from "@/components/ui/useDialogFocus";
 import WishlistHeart from "@/components/wishlist/WishlistHeart";
 import {
 	type ExperienceDefinition,
@@ -44,6 +45,7 @@ function PosterCard({
 	experience,
 	onLinkClick,
 	onCardFocus,
+	eager = false,
 }: {
 	item: TMDBMedia;
 	mediaType: "movie" | "tv";
@@ -51,6 +53,7 @@ function PosterCard({
 	experience: ExperienceDefinition;
 	onLinkClick: (e: React.MouseEvent) => void;
 	onCardFocus: () => void;
+	eager?: boolean;
 }) {
 	const { openTrailer } = useTrailer();
 	const { cardEffect } = useTheme();
@@ -112,6 +115,7 @@ function PosterCard({
 							src={imageSrc}
 							alt={item.title || item.name || ""}
 							fill
+							loading={eager ? "eager" : "lazy"}
 							sizes={
 								landscape
 									? "(max-width: 640px) 208px, 260px"
@@ -237,6 +241,8 @@ export default function MediaCarousel({
 	const activeExperience = getExperience(experience);
 	const { openTrailer } = useTrailer();
 	const [isFullScreen, setIsFullScreen] = useState(false);
+	const closeFullScreen = useCallback(() => setIsFullScreen(false), []);
+	const dialogRef = useDialogFocus<HTMLDivElement>(isFullScreen, closeFullScreen);
 
 	// "See All" grid state — starts from the row's items, then pages the source.
 	const [gridItems, setGridItems] = useState<TMDBMedia[]>(items);
@@ -252,19 +258,6 @@ export default function MediaCarousel({
 		setGridTotalPages(source ? Number.MAX_SAFE_INTEGER : 1);
 		setIsFullScreen(true);
 	};
-
-	// Lock background page scroll while the fullscreen "See All" grid is open
-	// (otherwise the body and the modal each show their own scrollbar).
-	useEffect(() => {
-		if (isFullScreen) {
-			document.body.style.overflow = "hidden";
-		} else {
-			document.body.style.overflow = "";
-		}
-		return () => {
-			document.body.style.overflow = "";
-		};
-	}, [isFullScreen]);
 
 	const hasMore = !!source && gridPage < gridTotalPages;
 
@@ -444,7 +437,7 @@ export default function MediaCarousel({
 					{/* Left Arrow */}
 					<button
 						onClick={() => scroll(-1)}
-						className="absolute left-0 top-0 bottom-4 w-12 bg-linear-to-r from-bg/95 to-transparent z-20 flex items-center justify-start pl-2 text-white/80 hover:text-white opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 pointer-events-none group-hover/carousel:pointer-events-auto cursor-pointer border-0 outline-none"
+						className="absolute left-0 top-0 bottom-4 w-12 bg-linear-to-r from-bg/95 to-transparent z-20 flex items-center justify-start pl-2 text-white/80 hover:text-white opacity-0 group-hover/carousel:opacity-100 group-focus-within/carousel:opacity-100 pointer-coarse:opacity-100 transition-opacity duration-300 pointer-events-none group-hover/carousel:pointer-events-auto group-focus-within/carousel:pointer-events-auto pointer-coarse:pointer-events-auto cursor-pointer border-0 outline-none"
 						aria-label="Scroll left"
 					>
 						<ChevronLeft className="w-8 h-8 filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" />
@@ -463,13 +456,14 @@ export default function MediaCarousel({
 						className={`flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x cursor-grab active:cursor-grabbing select-none transition-transform duration-300 ${dragging ? "scale-[0.985]" : "scale-100"}`}
 					>
 						<FocusSection className="flex gap-4">
-							{items.map((item) => (
+							{items.map((item, index) => (
 								<PosterCard
 									key={item.id}
 									item={item}
 									mediaType={mediaType}
 									badge={badge}
 									experience={activeExperience}
+									eager={index < 4}
 									onLinkClick={handleLinkClick}
 									onCardFocus={pauseAutoPan}
 								/>
@@ -480,7 +474,7 @@ export default function MediaCarousel({
 					{/* Right Arrow */}
 					<button
 						onClick={() => scroll(1)}
-						className="absolute right-0 top-0 bottom-4 w-12 bg-linear-to-l from-bg/95 to-transparent z-20 flex items-center justify-end pr-2 text-white/80 hover:text-white opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 pointer-events-none group-hover/carousel:pointer-events-auto cursor-pointer border-0 outline-none"
+						className="absolute right-0 top-0 bottom-4 w-12 bg-linear-to-l from-bg/95 to-transparent z-20 flex items-center justify-end pr-2 text-white/80 hover:text-white opacity-0 group-hover/carousel:opacity-100 group-focus-within/carousel:opacity-100 pointer-coarse:opacity-100 transition-opacity duration-300 pointer-events-none group-hover/carousel:pointer-events-auto group-focus-within/carousel:pointer-events-auto pointer-coarse:pointer-events-auto cursor-pointer border-0 outline-none"
 						aria-label="Scroll right"
 					>
 						<ChevronRight className="w-8 h-8 filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" />
@@ -491,6 +485,11 @@ export default function MediaCarousel({
 				<AnimatePresence>
 					{isFullScreen && (
 						<motion.div
+							ref={dialogRef}
+							role="dialog"
+							aria-modal="true"
+							aria-label={seeAllLabel}
+							tabIndex={-1}
 							initial={{ opacity: 0, y: 16 }}
 							animate={{ opacity: 1, y: 0 }}
 							exit={{ opacity: 0, y: 12 }}
@@ -500,17 +499,14 @@ export default function MediaCarousel({
 							{/* Header */}
 							<div className="flex items-center justify-between w-full max-w-350 mx-auto border-b border-white/8 pb-4 mb-8">
 								<div>
-									<span className="text-[10px] font-extrabold uppercase tracking-widest text-accent">
-										Category view
-									</span>
 									<h3 className="text-xl md:text-2xl font-bold text-white tracking-tight">
 										{hasTitle ? title : (label ?? "All titles")} (
 										{gridItems.length})
 									</h3>
 								</div>
 								<button
-									onClick={() => setIsFullScreen(false)}
-									className="p-2.5 bg-surface hover:bg-surface-hover hover:text-accent text-fg-secondary border border-border rounded-xl transition-all cursor-pointer flex items-center justify-center"
+									onClick={closeFullScreen}
+									className="size-11 shrink-0 cursor-pointer bg-surface hover:bg-surface-hover hover:text-accent text-fg-secondary border border-border rounded-xl transition-all flex items-center justify-center"
 									aria-label="Close fullscreen grid"
 								>
 									<X className="w-5 h-5" />

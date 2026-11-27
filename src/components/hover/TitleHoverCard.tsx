@@ -109,7 +109,7 @@ export default function TitleHoverCard({
 	return (
 		<div
 			ref={hostRef}
-			className={className}
+			className={`${className} sketch-card`.trim()}
 			onPointerEnter={schedule}
 			onPointerLeave={closeSoon}
 			onPointerDown={dismiss}

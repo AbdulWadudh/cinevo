@@ -34,7 +34,7 @@ export default async function GalleryPage() {
   ];
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-bg">
+    <div className="relative w-full h-screen overflow-hidden bg-bg" data-sketch-gallery="">
       <Nav />
       <TrendingDome images={images} />
     </div>

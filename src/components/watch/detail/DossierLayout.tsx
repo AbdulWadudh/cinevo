@@ -143,10 +143,10 @@ export default function DossierLayout({
 
           <article className={styles.body}>
             <div className={styles.metaRow}>
-              {certificate && <span className={styles.metaChip}>{certificate}</span>}
-              {yearOf(details) && <span>{yearOf(details)}</span>}
-              <span>{isTV ? seasonsOf(details) : runtimeOf(details)}</span>
-              {details.status && <span className={styles.status}>{details.status}</span>}
+              {certificate && <span className={styles.metaChip} data-sketch-tag="">{certificate}</span>}
+              {yearOf(details) && <span data-sketch-tag="">{yearOf(details)}</span>}
+              <span data-sketch-tag="">{isTV ? seasonsOf(details) : runtimeOf(details)}</span>
+              {details.status && <span className={styles.status} data-sketch-tag="">{details.status}</span>}
             </div>
 
             <div className={`${styles.genres}`}>
@@ -154,6 +154,7 @@ export default function DossierLayout({
                 <Link
                   key={genre.id}
                   href={`/?genre=${genre.id}&genreName=${encodeURIComponent(genre.name)}`}
+                  data-sketch-tag=""
                   className={`rounded-full border border-border bg-surface px-3 py-0.5 text-[11px] font-semibold text-fg-secondary transition-colors ${tagHoverClass}`}
                 >
                   {genre.name}
@@ -168,7 +169,6 @@ export default function DossierLayout({
               effect="blur"
               trigger="load"
               delay={18}
-              focusOnHover
             />
 
             <div className={styles.player}>

@@ -70,9 +70,9 @@ export default function CategoryRail({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-radio-categories="">
       {/* Section tabs */}
-      <div className="scrollbar-hide -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1">
+      <div className="scrollbar-hide -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-1" data-radio-tabs="">
         {tabs.map((tab) => {
           const active = activeTab === tab.id;
           return (
@@ -80,6 +80,8 @@ export default function CategoryRail({
               key={tab.id}
               type="button"
               onClick={() => resetPaging(tab.id)}
+              aria-pressed={active}
+              data-radio-tab=""
               whileHover={reduceMotion ? undefined : { y: -2 }}
               whileTap={reduceMotion ? undefined : { scale: 0.95 }}
               transition={{ type: "spring", stiffness: 420, damping: 28 }}
@@ -199,6 +201,8 @@ export default function CategoryRail({
                     whileHover={reduceMotion ? undefined : { scale: 1.06, y: -1 }}
                     whileTap={reduceMotion ? undefined : { scale: 0.94 }}
                     onClick={() => onSelectCategory(cat.slug)}
+                    aria-pressed={active}
+                    data-radio-category=""
                     className={`tv-focusable cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-medium outline-none transition-colors ${
                       active
                         ? "border-accent/60 bg-accent/25 text-white"
@@ -216,6 +220,7 @@ export default function CategoryRail({
               <motion.button
                 type="button"
                 onClick={() => setVisible((v) => v + CHIP_PAGE * 2)}
+              data-radio-more=""
                 whileHover={reduceMotion ? undefined : { y: -1 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.96 }}
                 className="tv-focusable flex cursor-pointer items-center gap-1 rounded-lg border border-white/6 bg-surface/60 px-3 py-1.5 text-xs font-medium text-fg-secondary outline-none transition-colors hover:text-white"

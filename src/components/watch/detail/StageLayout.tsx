@@ -82,7 +82,7 @@ export default function StageLayout({
         <div className={styles.scrim} aria-hidden="true" />
         <div className={styles.inner}>
           <div className={styles.copy}>
-            <p className={styles.kicker}>
+            <p className={styles.kicker} data-sketch-kicker="">
               {isTV ? "Cinevo series presentation" : "Cinevo feature presentation"}
             </p>
 
@@ -101,21 +101,21 @@ export default function StageLayout({
 
             <div className={styles.meta}>
               {scoreOf(details) !== "NR" ? (
-                <span className={styles.score}>
+                <span className={styles.score} data-sketch-tag="">
                   <Star className="h-3.5 w-3.5 fill-black stroke-black" />
                   <CountUp to={details.vote_average} decimals={1} duration={1.2} />
                 </span>
               ) : (
-                <span className={styles.score}>NR</span>
+                <span className={styles.score} data-sketch-tag="">NR</span>
               )}
               {votesOf(details) > 0 && (
-                <span className={styles.votes}>
+                <span className={styles.votes} data-sketch-tag="">
                   <CountUp to={votesOf(details)} format="compact" duration={1.4} /> votes
                 </span>
               )}
-              {certificate && <span className={styles.chip}>{certificate}</span>}
-              {yearOf(details) && <span>{yearOf(details)}</span>}
-              <span>{isTV ? seasonsOf(details) : runtimeOf(details)}</span>
+              {certificate && <span className={styles.chip} data-sketch-tag="">{certificate}</span>}
+              {yearOf(details) && <span data-sketch-tag="">{yearOf(details)}</span>}
+              <span data-sketch-tag="">{isTV ? seasonsOf(details) : runtimeOf(details)}</span>
             </div>
 
             {details.tagline && <p className={styles.tagline}>{details.tagline}</p>}
@@ -126,6 +126,7 @@ export default function StageLayout({
                 <Link
                   key={genre.id}
                   href={`/?genre=${genre.id}&genreName=${encodeURIComponent(genre.name)}`}
+                  data-sketch-tag=""
                   className={`rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-semibold text-fg-secondary transition-colors ${tagHoverClass}`}
                 >
                   {genre.name}

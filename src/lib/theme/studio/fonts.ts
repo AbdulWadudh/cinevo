@@ -11,6 +11,8 @@ const loaded = new Set<string>();
 const BUNDLED: Record<string, string> = {
   "plus jakarta sans": "var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif",
   geist: "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif",
+  "shantell sans": "'Shantell Sans', ui-sans-serif, system-ui, sans-serif",
+  caveat: "'Caveat', ui-serif, Georgia, serif",
 };
 
 export interface FontOption {
@@ -40,6 +42,8 @@ const SYSTEM_FAMILIES = new Set([
 export const FONT_OPTIONS: FontOption[] = [
   { id: "plus-jakarta-sans", family: "Plus Jakarta Sans", category: "sans-serif", stack: BUNDLED["plus jakarta sans"] },
   { id: "geist", family: "Geist", category: "sans-serif", stack: BUNDLED.geist },
+  { id: "shantell-sans", family: "Shantell Sans", category: "sans-serif", stack: BUNDLED["shantell sans"] },
+  { id: "caveat", family: "Caveat", category: "serif", stack: BUNDLED.caveat },
   { id: "inter", family: "Inter", category: "sans-serif", stack: familyStack("Inter", "sans-serif") },
   { id: "roboto", family: "Roboto", category: "sans-serif", stack: familyStack("Roboto", "sans-serif") },
   { id: "outfit", family: "Outfit", category: "sans-serif", stack: familyStack("Outfit", "sans-serif") },

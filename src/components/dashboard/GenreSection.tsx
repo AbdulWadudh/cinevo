@@ -77,13 +77,13 @@ export default function GenreSection({
 							: "text-accent";
 
 	return (
-		<section className="px-6 md:px-12 mb-12">
+		<section className="px-6 md:px-12 mb-12" data-sketch-genre-section="">
 			<h2 className="font-display text-lg md:text-xl font-bold tracking-tight text-fg mb-5">
 				{title}
 			</h2>
 
-			<div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-x-4 gap-y-7">
-				{items.map((item) => {
+			<div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-x-4 gap-y-7" data-sketch-genre-grid="">
+				{items.map((item, index) => {
 					const hoverBorderClass =
 						theme === "marvel"
 							? "group-hover:border-red-500 group-hover:shadow-[0_8px_25px_rgba(239,68,68,0.3)]"
@@ -134,6 +134,7 @@ export default function GenreSection({
 										alt={item.title || item.name || ""}
 										fill
 										sizes="(max-width: 640px) 33vw, (max-width: 1280px) 16vw, 12vw"
+											loading={index === 0 ? "eager" : "lazy"}
 										className="object-cover transition duration-500 group-hover:scale-105"
 									/>
 									<DecayBorder />

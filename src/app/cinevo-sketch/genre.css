@@ -1,0 +1,29 @@
+html[data-experience="cinevo-sketch"] [data-sketch-genre-section] { width: 100%; max-width: none; margin-bottom: 48px; padding-inline: 24px !important; }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] > div { position: relative; min-width: 0; padding: 10px; background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-wob); box-shadow: var(--cs-shadow-sm); transform: rotate(-0.7deg); transition: transform var(--xp-base) var(--xp-ease), box-shadow var(--xp-base) var(--xp-ease); }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] > div:nth-child(3n + 2) { transform: rotate(0.7deg); }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] > div:nth-child(3n) { transform: rotate(-0.2deg); }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] > div::before { content: ""; position: absolute; z-index: 4; top: -7px; left: calc(50% - 24px); width: 48px; height: 15px; background: var(--cs-tape); transform: rotate(-4deg); pointer-events: none; }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] > div::after { content: ""; position: absolute; z-index: 3; inset: 2px -2px -2px 2px; border: 1.5px solid var(--cs-ink); border-radius: var(--cs-wob); opacity: 0.35; transform: rotate(0.12deg); pointer-events: none; }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] > div:hover { box-shadow: var(--cs-shadow-lg); transform: translateY(-4px) rotate(0deg); }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] a:has(> [data-hover-media])::before { display: none; }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] [data-hover-media] { border-radius: var(--cs-radius-sm); box-shadow: none; transform: none; }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] a:hover > [data-hover-media] { box-shadow: none; transform: translateY(-2px); }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] a > div.pt-2 { display: none; }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-section] button { min-height: 44px; color: var(--cs-ink); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-section] button svg { color: inherit !important; }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-section] button:hover { color: var(--cs-paper); background: var(--cs-red-ink); border-color: var(--cs-red-ink); box-shadow: var(--cs-shadow); transform: translateY(-2px) rotate(-1deg); }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-section] button:active { transform: translate(2px, 2px) scale(0.98); box-shadow: var(--cs-shadow-sm); }
+@media (min-width: 640px) {
+  html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 1600px) {
+  html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] [data-hover-media] > :not(img) { display: none !important; }

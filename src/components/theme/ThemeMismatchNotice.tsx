@@ -25,9 +25,10 @@ export default function ThemeMismatchNotice({
 }: {
   published: PublishedThemeChoice;
 }) {
-  const { themes, applyThemeChoice } = useTheme();
+  const { themes, applyThemeChoice, experience: currentExperience } = useTheme();
   const [visible, setVisible] = useState(true);
   const reduceMotion = useReducedMotion();
+  const isCinevoSketch = currentExperience === "cinevo-sketch";
 
   const preset = themes.find((theme) => theme.id === published.themeId);
   const experience = getExperience(published.experience);
@@ -53,10 +54,11 @@ export default function ThemeMismatchNotice({
         <motion.section
           role="status"
           aria-label="Theme notification"
-          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -14, scale: 0.98 }}
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: isCinevoSketch ? 14 : -14, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -14, scale: 0.98 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: isCinevoSketch ? 14 : -14, scale: 0.98 }}
           transition={{ type: "spring", stiffness: 380, damping: 30 }}
+          data-sketch-notice={isCinevoSketch ? "" : undefined}
           className="fixed inset-x-4 top-20 z-50 mx-auto flex max-w-2xl flex-col gap-3 rounded-2xl border border-border bg-bg-elevated/95 p-4 shadow-2xl shadow-black/60 backdrop-blur-xl sm:flex-row sm:items-center sm:gap-4"
         >
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent/12 text-accent">

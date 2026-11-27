@@ -9,7 +9,9 @@ import { getActiveThemeState } from "@/lib/theme/active";
 export default async function Loading() {
   const themeState = await getActiveThemeState();
   const layout: DetailSkeletonVariant =
-    themeState.experience === "cinevo" ? themeState.detailLayout : "experience";
+    themeState.experience === "cinevo" || themeState.experience === "cinevo-sketch"
+      ? themeState.detailLayout
+      : "experience";
 
   return (
     <>

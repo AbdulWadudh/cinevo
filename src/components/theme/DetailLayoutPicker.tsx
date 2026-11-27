@@ -36,7 +36,7 @@ export default function DetailLayoutPicker() {
   );
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2" data-sketch-layout-picker>
       {DETAIL_LAYOUTS.map((layout) => {
         const active = layout.id === detailLayout;
         const Icon = LAYOUT_ICONS[layout.id];

@@ -583,7 +583,7 @@ export default function ThemeStudio() {
                 </Section>
 
                 <Section icon={<Layers className="size-3.5" />} title="Elevation" delay={0.18}>
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-5 gap-2">
                     {ELEVATION_PRESETS.map((option) => {
                       const active = elevationId === option.id;
                       return (

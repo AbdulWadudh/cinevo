@@ -278,6 +278,7 @@ export default function PlayerBar({
                   type="button"
                   onClick={onClose}
                   aria-label="Close player"
+                  data-radio-close=""
                   whileHover={reduceMotion ? undefined : { scale: 1.15, rotate: 90 }}
                   whileTap={reduceMotion ? undefined : { scale: 0.85 }}
                   transition={{ type: "spring", stiffness: 400, damping: 22 }}

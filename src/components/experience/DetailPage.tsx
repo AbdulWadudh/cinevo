@@ -9,7 +9,7 @@ import WishlistButton from "@/components/wishlist/WishlistButton";
 import DetailTrailerButton from "@/components/experience/DetailTrailerButton";
 import EpisodesBrowser from "@/components/experience/EpisodesBrowser";
 
-export type DetailVariant = "netflix" | "disney-hotstar" | "apple-tv";
+export type DetailVariant = "netflix" | "disney-hotstar" | "apple-tv" | "cinevo-sketch";
 
 interface DetailPageProps {
   variant: DetailVariant;
@@ -58,6 +58,14 @@ const VARIANT_COPY: Record<
     trailer: "Watch Trailer",
     list: { add: "Add to Up Next", added: "In Up Next" },
     moreHeading: "You May Also Like",
+    episodesHeading: "Episodes",
+  },
+  "cinevo-sketch": {
+    kicker: "A CINEVO PICK",
+    play: "Start watching",
+    trailer: "Watch trailer",
+    list: { add: "Save to wishlist", added: "In wishlist" },
+    moreHeading: "More Like This",
     episodesHeading: "Episodes",
   },
 };
@@ -139,7 +147,7 @@ export default function DetailPage({
         )}
 
         <div className="xp-detail-inner">
-          <p className="xp-detail-kicker">{kicker}</p>
+          {variant !== "cinevo-sketch" && <p className="xp-detail-kicker">{kicker}</p>}
           <h1 className="xp-detail-title">{title}</h1>
 
           <div className="xp-detail-meta">
@@ -199,54 +207,6 @@ export default function DetailPage({
         </div>
       )}
 
-      {moreItems.length > 0 && (
-        <section data-xp-more className="xp-detail-section xp-detail-more">
-          <h2 className="xp-detail-heading">{copy.moreHeading}</h2>
-          <div className={variant === "netflix" ? "xp-mlt-grid" : "xp-mlt-rail"}>
-            {moreItems.map((item) => {
-              const itemTitle = item.title || item.name || "";
-              const itemYear = (item.release_date || item.first_air_date || "").split("-")[0];
-              const itemMatch = Math.max(50, Math.round((item.vote_average || 0) * 10));
-              const art = item.backdrop_path
-                ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
-                : item.poster_path
-                  ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
-                  : "https://picsum.photos/seed/cinevomlt/800/450";
-
-              return (
-                <Link
-                  key={item.id}
-                  href={`/watch/${item.media_type || mediaType}/${item.id}`}
-                  className="xp-mlt-card"
-                >
-                  <span className="xp-mlt-art">
-                    <Image
-                      src={art}
-                      alt=""
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 360px"
-                      className="object-cover"
-                    />
-                    <span className="xp-mlt-play">
-                      <Play className="h-5 w-5 fill-black" />
-                    </span>
-                  </span>
-                  <span className="xp-mlt-body">
-                    <span className="xp-mlt-meta">
-                      <span className="xp-mlt-match">{itemMatch}% Match</span>
-                      {itemYear && <span>{itemYear}</span>}
-                      <span className="xp-detail-chip">HD</span>
-                    </span>
-                    <span className="xp-mlt-title">{itemTitle}</span>
-                    {item.overview && <span className="xp-mlt-overview">{item.overview}</span>}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
       <section data-xp-about className="xp-detail-section xp-detail-about">
         <h2 className="xp-detail-heading">About {title}</h2>
 
@@ -259,8 +219,32 @@ export default function DetailPage({
 
         <p className="xp-about-lead">{details.overview}</p>
 
+        {variant === "cinevo-sketch" && cast.length > 0 && (
+          <div className="cs-cast-grid" aria-label="Cast">
+            {cast.slice(0, 12).map((member) => (
+              <Link key={member.id} href={`/person/${member.id}`} className="cs-cast-person">
+                <span className="cs-cast-photo">
+                  {member.profile_path ? (
+                    <Image
+                      src={`https://image.tmdb.org/t/p/w185${member.profile_path}`}
+                      alt={member.name}
+                      fill
+                      sizes="72px"
+                      className="object-cover object-top"
+                    />
+                  ) : (
+                    <span>{member.name.slice(0, 1)}</span>
+                  )}
+                </span>
+                <b>{member.name}</b>
+                <span>{member.character}</span>
+              </Link>
+            ))}
+          </div>
+        )}
+
         <dl className="xp-about-facts">
-          {castNames && (
+          {castNames && variant !== "cinevo-sketch" && (
             <div>
               <dt>Cast</dt>
               <dd>{castNames}</dd>
@@ -309,6 +293,54 @@ export default function DetailPage({
           {preview ? " · Preview mode — this view stays out of your history." : ""}
         </p>
       </section>
+
+      {moreItems.length > 0 && (
+        <section data-xp-more className="xp-detail-section xp-detail-more">
+          <h2 className="xp-detail-heading">{copy.moreHeading}</h2>
+          <div className={variant === "netflix" ? "xp-mlt-grid" : "xp-mlt-rail"}>
+            {moreItems.map((item) => {
+              const itemTitle = item.title || item.name || "";
+              const itemYear = (item.release_date || item.first_air_date || "").split("-")[0];
+              const itemMatch = Math.max(50, Math.round((item.vote_average || 0) * 10));
+              const art = item.backdrop_path
+                ? `https://image.tmdb.org/t/p/w780${item.backdrop_path}`
+                : item.poster_path
+                  ? `https://image.tmdb.org/t/p/w500${item.poster_path}`
+                  : "https://picsum.photos/seed/cinevomlt/800/450";
+
+              return (
+                <Link
+                  key={item.id}
+                  href={`/watch/${item.media_type || mediaType}/${item.id}`}
+                  className="xp-mlt-card"
+                >
+                  <span className="xp-mlt-art">
+                    <Image
+                      src={art}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 360px"
+                      className="object-cover"
+                    />
+                    <span className="xp-mlt-play">
+                      <Play className="h-5 w-5 fill-black" />
+                    </span>
+                  </span>
+                  <span className="xp-mlt-body">
+                    <span className="xp-mlt-meta">
+                      <span className="xp-mlt-match">{itemMatch}% Match</span>
+                      {itemYear && <span>{itemYear}</span>}
+                      <span className="xp-detail-chip">HD</span>
+                    </span>
+                    <span className="xp-mlt-title">{itemTitle}</span>
+                    {item.overview && <span className="xp-mlt-overview">{item.overview}</span>}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

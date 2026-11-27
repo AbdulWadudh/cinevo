@@ -3,11 +3,12 @@
 import React, { useState, useEffect, useTransition, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import { Film, Tv2, Star, Play, Loader2, SlidersHorizontal, Tag, CalendarDays, ArrowDownWideNarrow, Languages } from "lucide-react";
 import { discoverMediaAction } from "@/app/actions/tmdb-actions";
 import { TMDBMedia, DiscoverFilters } from "@/lib/tmdb";
 import WishlistHeart from "@/components/wishlist/WishlistHeart";
+import TitleHoverCard from "@/components/hover/TitleHoverCard";
 import CustomSelect, { type SelectOption } from "@/components/ui/CustomSelect";
 import { useGenres, toGenreOptions } from "@/lib/genres";
 
@@ -87,9 +88,10 @@ export default function BrowseFilters() {
   const genres = genreList.length ? toGenreOptions(genreList) : ALL_GENRES;
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="w-full">
       {/* Filter bar */}
-      <div className="flex flex-wrap items-center gap-2.5 mb-8">
+      <div className="flex flex-wrap items-center gap-2.5 mb-8" data-cs-filters>
         {/* Type toggle */}
         <div className="flex items-center bg-surface border border-border rounded-xl p-1">
           {(["movie", "tv"] as const).map((t) => (
@@ -129,18 +131,20 @@ export default function BrowseFilters() {
         </div>
       ) : (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5" data-cs-grid>
             {items.map((item, i) => {
               const year = (item.release_date || item.first_air_date || "").split("-")[0];
               return (
                 <motion.div
                   key={`${item.id}-${i}`}
+                  data-cs-card
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: Math.min((i % 18) * 0.015, 0.3) }}
                 >
-                  <Link href={`/watch/${mediaType}/${item.id}`} className="group block cursor-pointer">
-                    <div className="relative aspect-[2/3] w-full bg-surface-hover rounded-xl overflow-hidden border border-border group-hover:border-accent transition-all duration-300">
+                  <TitleHoverCard item={item} mediaType={mediaType} href={`/watch/${mediaType}/${item.id}`} className="group block cursor-pointer">
+                    <Link href={`/watch/${mediaType}/${item.id}`} className="block">
+                    <div className="relative aspect-[2/3] w-full bg-surface-hover rounded-xl overflow-hidden border border-border group-hover:border-accent transition-all duration-300" data-cs-card-media>
                       <Image
                         src={item.poster_path ? `https://image.tmdb.org/t/p/w300${item.poster_path}` : "https://picsum.photos/seed/cinevodefault/300/450"}
                         alt={item.title || item.name || ""}
@@ -165,7 +169,8 @@ export default function BrowseFilters() {
                       {item.title || item.name}
                     </h5>
                     {year && <p className="text-[9px] sm:text-[10px] text-muted mt-0.5">{year}</p>}
-                  </Link>
+                    </Link>
+                  </TitleHoverCard>
                 </motion.div>
               );
             })}
@@ -177,6 +182,7 @@ export default function BrowseFilters() {
                 onClick={loadMore}
                 disabled={loadingMore}
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-extrabold tracking-wider uppercase border border-accent/30 text-white bg-accent/10 hover:bg-accent-strong hover:border-accent transition-all duration-300 cursor-pointer disabled:opacity-60"
+                data-cs-loadmore
               >
                 {loadingMore ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                 Load more
@@ -186,5 +192,6 @@ export default function BrowseFilters() {
         </>
       )}
     </div>
+    </MotionConfig>
   );
 }

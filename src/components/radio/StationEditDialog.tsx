@@ -73,6 +73,7 @@ export default function StationEditDialog({
                 onClick={onClose}
                 disabled={busy}
                 aria-label="Close"
+                data-radio-close=""
                 whileHover={reduceMotion ? undefined : { scale: 1.15, rotate: 90 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.85 }}
                 className="cursor-pointer text-muted transition-colors hover:text-white disabled:opacity-40"

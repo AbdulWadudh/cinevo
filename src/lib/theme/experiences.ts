@@ -7,13 +7,13 @@
  * until someone deliberately customizes it.
  */
 
-export const EXPERIENCE_IDS = ["cinevo", "netflix", "disney-hotstar", "apple-tv"] as const;
+export const EXPERIENCE_IDS = ["cinevo", "netflix", "disney-hotstar", "apple-tv", "cinevo-sketch"] as const;
 
 export type ExperienceId = (typeof EXPERIENCE_IDS)[number];
 
 export const DEFAULT_EXPERIENCE_ID: ExperienceId = "cinevo";
 
-export type ExperienceWordmark = "cinevo" | "netflix" | "disney" | "apple";
+export type ExperienceWordmark = "cinevo" | "netflix" | "disney" | "apple" | "cinevo-sketch";
 
 export interface ExperienceDefinition {
   id: ExperienceId;
@@ -225,6 +225,48 @@ export const EXPERIENCES: ExperienceDefinition[] = [
       spring: { stiffness: 300, damping: 30 },
     },
     signals: ["Frosted glass", "Centered hero", "Cinematic fades"],
+  },
+  {
+    id: "cinevo-sketch",
+    name: "Cinevo Sketch",
+    brand: "Cinevo Desk",
+    tagline: "Paper, ink and cinematic motion.",
+    description:
+      "Warm grid paper, taped posters, handwritten ink and tactile cinematic controls.",
+    paletteId: "cinevo-sketch",
+    wordmark: "cinevo-sketch",
+    nav: [
+      { label: "Home", href: "/" },
+      { label: "Browse", href: "/browse" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Mystery", href: "/reveal" },
+      { label: "Radio", href: "/radio" },
+      { label: "Wishlist", href: "/wishlist" },
+    ],
+    hero: {
+      badge: "Fresh this week",
+      primary: "Start watching",
+      secondary: "Watch trailer",
+      align: "left",
+      interval: 6500,
+      fade: 800,
+    },
+    cards: {
+      orientation: "portrait",
+      width: "w-36 sm:w-44",
+      showCaption: true,
+      overlayTitle: false,
+      previewOnHover: true,
+      hover: { y: -6, scale: 1.02 },
+    },
+    seeAll: "See all",
+    motion: {
+      fast: 150,
+      base: 280,
+      slow: 520,
+      spring: { stiffness: 340, damping: 26 },
+    },
+    signals: ["Paper grid", "Taped posters", "Tactile cards"],
   },
 ];
 

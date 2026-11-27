@@ -48,7 +48,7 @@ export default function ClassicLayout({
         backButtonBorderClass={backButtonBorderClass}
       />
 
-      <section className="relative z-20 w-full px-3 pt-16 sm:px-6 md:px-12 md:pt-18">
+      <section className="relative z-20 w-full px-3 pt-16 sm:px-6 md:px-12 md:pt-18" data-sketch-player-section="">
         <IframePlayer
           mediaId={mediaId}
           mediaType={mediaType}
@@ -71,15 +71,15 @@ export default function ClassicLayout({
         </h1>
 
         <div className="flex items-center gap-3 text-xs sm:text-sm font-semibold mb-6 flex-wrap">
-          <span className="bg-gold text-black font-extrabold px-2.5 py-0.75 rounded flex items-center gap-1 shadow-sm">
+          <span className="bg-gold text-black font-extrabold px-2.5 py-0.75 rounded flex items-center gap-1 shadow-sm" data-sketch-tag="">
             <Star className="w-3.5 h-3.5 fill-black stroke-black" />
             {details.vote_average ? details.vote_average.toFixed(1) : "N/A"}
           </span>
-          {fullDateOf(details) && <span className="text-fg-secondary">{fullDateOf(details)}</span>}
+          {fullDateOf(details) && <span className="text-fg-secondary" data-sketch-tag="">{fullDateOf(details)}</span>}
           {durationText && (
             <>
               <span>&bull;</span>
-              <span className="text-fg-secondary">{durationText}</span>
+              <span className="text-fg-secondary" data-sketch-tag="">{durationText}</span>
             </>
           )}
         </div>
@@ -89,6 +89,7 @@ export default function ClassicLayout({
             <Link
               key={genre.id}
               href={`/?genre=${genre.id}&genreName=${encodeURIComponent(genre.name)}`}
+              data-sketch-tag=""
               className={`px-3.5 py-1 rounded-full text-xs font-semibold bg-surface border border-border text-fg-secondary transition-colors cursor-pointer ${tagHoverClass}`}
             >
               {genre.name}

@@ -6,6 +6,8 @@ import Image from "next/image";
 import { Play, Heart, Trash2, Star, Film } from "lucide-react";
 import { toggleWishlist, getWishlist } from "@/app/actions/wishlist";
 import { site } from "@/config";
+import TitleHoverCard from "@/components/hover/TitleHoverCard";
+import type { TMDBMedia } from "@/lib/tmdb";
 
 interface WishlistItem {
   id: string;
@@ -83,16 +85,29 @@ export default function WishlistGrid() {
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full" data-cs-catalog>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
         {items.map((item) => {
           const watchUrl = item.mediaType === "tv"
             ? `/watch/tv/${item.mediaId}`
             : `/watch/movie/${item.mediaId}`;
+          const previewItem: TMDBMedia = {
+            id: Number(item.mediaId),
+            media_type: item.mediaType,
+            title: item.title,
+            overview: "",
+            poster_path: item.posterPath ?? "",
+            backdrop_path: item.posterPath ?? "",
+            vote_average: item.rating ?? 0,
+            genre_ids: [],
+          };
 
           return (
-            <div 
+            <TitleHoverCard
               key={item.id}
+              item={previewItem}
+              mediaType={item.mediaType}
+              href={watchUrl}
               className="flex-none group relative"
             >
               {/* Card Container */}
@@ -148,7 +163,7 @@ export default function WishlistGrid() {
                   {item.releaseDate ? item.releaseDate.split("-")[0] : ""} &bull; {item.mediaType === "movie" ? "Movie" : "TV"}
                 </p>
               </div>
-            </div>
+            </TitleHoverCard>
           );
         })}
       </div>

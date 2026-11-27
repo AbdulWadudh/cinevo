@@ -26,6 +26,7 @@ import {
 	getPersonCreditsAction,
 } from "@/app/actions/tmdb-actions";
 import CustomSelect, { type SelectOption } from "@/components/ui/CustomSelect";
+import TitleHoverCard from "@/components/hover/TitleHoverCard";
 import WishlistHeart from "@/components/wishlist/WishlistHeart";
 import { site } from "@/config";
 import { useGenres } from "@/lib/genres";
@@ -330,7 +331,7 @@ export default function SearchClient() {
 								initial={{ opacity: 0 }}
 								animate={{ opacity: 1 }}
 								exit={{ opacity: 0 }}
-								className={gridClasses}
+								className={gridClasses} data-cs-catalog
 							>
 								{filteredResults.map((item, i) => {
 									const isPerson = item.media_type === "person";
@@ -418,13 +419,17 @@ export default function SearchClient() {
 										);
 									}
 									return (
-										<Link
+										<TitleHoverCard
 											key={item.id}
+											item={item}
+											mediaType={mt}
 											href={`/watch/${mt}/${item.id}`}
 											className="group block cursor-pointer"
 										>
-											{inner}
-										</Link>
+											<Link href={`/watch/${mt}/${item.id}`} className="block">
+												{inner}
+											</Link>
+										</TitleHoverCard>
 									);
 								})}
 							</motion.div>
@@ -456,7 +461,7 @@ function CreditCategory({
 				<Film className="w-4 h-4 text-accent" />
 				<span>{title}</span>
 			</h4>
-			<div className={gridClasses}>
+			<div className={gridClasses} data-cs-catalog>
 				{items.slice(0, visible).map((item, i) => (
 					<motion.div
 						key={item.id}
@@ -468,10 +473,11 @@ function CreditCategory({
 							ease: "easeOut",
 						}}
 					>
-						<Link
-							href={`/watch/${mediaType}/${item.id}`}
-							className="group block cursor-pointer"
-						>
+						<TitleHoverCard item={item} mediaType={mediaType} href={`/watch/${mediaType}/${item.id}`} className="group block cursor-pointer">
+							<Link
+								href={`/watch/${mediaType}/${item.id}`}
+								className="block"
+							>
 							<div className="relative aspect-[2/3] w-full bg-surface-hover rounded-xl overflow-hidden border border-border group-hover:border-accent transition-all duration-300">
 								<Image
 									src={`https://image.tmdb.org/t/p/w300${item.poster_path}`}
@@ -503,7 +509,8 @@ function CreditCategory({
 									{item.vote_average ? item.vote_average.toFixed(1) : "N/A"}
 								</span>
 							</p>
-						</Link>
+							</Link>
+						</TitleHoverCard>
 					</motion.div>
 				))}
 			</div>

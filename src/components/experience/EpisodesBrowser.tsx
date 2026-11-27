@@ -3,7 +3,8 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronDown, Play } from "lucide-react";
+import { Play } from "lucide-react";
+import CustomSelect from "@/components/ui/CustomSelect";
 import { getSeasonDetailsAction } from "@/app/actions/tmdb-actions";
 import { useWatchHistory } from "@/lib/watchStore";
 
@@ -96,19 +97,13 @@ export default function EpisodesBrowser({
       <div className="xp-episodes-head">
         <h2>Episodes</h2>
         <div className="xp-episodes-picker">
-          <select
-            aria-label="Choose a season"
-            value={seasonNumber}
-            onChange={(e) => setSeasonNumber(Number(e.target.value))}
-            className="xp-episodes-select"
-          >
-            {validSeasons.map((s) => (
-              <option key={s.id} value={s.season_number}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-          <ChevronDown className="xp-episodes-chevron" aria-hidden="true" />
+        <CustomSelect
+          value={String(seasonNumber)}
+          options={validSeasons.map((season) => ({ value: String(season.season_number), label: season.name }))}
+          onChange={(value) => setSeasonNumber(Number(value))}
+          ariaLabel="Choose a season"
+          className="w-44"
+        />
         </div>
       </div>
 

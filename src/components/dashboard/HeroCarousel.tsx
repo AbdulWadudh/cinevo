@@ -37,6 +37,7 @@ export default function HeroCarousel({ items, trailers = {} }: HeroCarouselProps
   const deckRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const hoveredRef = useRef(false);
+  const [isAutoPlayPaused, setIsAutoPlayPaused] = useState(false);
 
   // The backdrop paints immediately; the trailer waits for the first real
   // gesture. Mounting YouTube's player on load put ~1MB of third-party script
@@ -68,14 +69,17 @@ export default function HeroCarousel({ items, trailers = {} }: HeroCarouselProps
     }
   }, []);
 
+  const pauseAutoPlay = useCallback(() => setIsAutoPlayPaused(true), []);
+  const resumeAutoPlay = useCallback(() => setIsAutoPlayPaused(false), []);
+
   const startAutoPlay = useCallback(() => {
     stopAutoPlay();
+    if (reduceMotion || isAutoPlayPaused || carouselItems.length < 2) return;
     timerRef.current = setInterval(() => {
-      // Pause rotation while the user is hovering the banner.
       if (hoveredRef.current) return;
       setActiveIndex((prevIndex) => (prevIndex + 1) % carouselItems.length);
     }, activeExperience.hero.interval);
-  }, [activeExperience.hero.interval, carouselItems.length, stopAutoPlay]);
+  }, [activeExperience.hero.interval, carouselItems.length, isAutoPlayPaused, reduceMotion, stopAutoPlay]);
 
   useEffect(() => {
     if (carouselItems.length > 0 && !swapHero) {
@@ -121,7 +125,17 @@ export default function HeroCarousel({ items, trailers = {} }: HeroCarouselProps
     startAutoPlay();
   };
 
-  if (carouselItems.length === 0) return null;
+  if (carouselItems.length === 0) {
+    return (
+      <section data-xp-hero-empty className="flex min-h-[420px] w-full flex-col items-center justify-center gap-4 bg-bg px-6 text-center">
+        <h1 className="font-display text-3xl font-extrabold text-fg">Nothing to show yet.</h1>
+        <p className="max-w-md text-sm text-fg-secondary">Browse the catalogue and pick something worth watching.</p>
+        <Link href="/browse" className="inline-flex min-h-11 items-center rounded-lg bg-accent-strong px-5 text-sm font-bold text-white">
+          Browse titles
+        </Link>
+      </section>
+    );
+  }
 
   if (swapHero) {
     return (
@@ -185,6 +199,10 @@ export default function HeroCarousel({ items, trailers = {} }: HeroCarouselProps
       className="relative w-full h-[100dvh] min-h-[500px] overflow-hidden mb-8 group/hero"
       onMouseEnter={() => { hoveredRef.current = true; }}
       onMouseLeave={() => { hoveredRef.current = false; }}
+      onFocusCapture={pauseAutoPlay}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) resumeAutoPlay();
+      }}
     >
       {/* Slides */}
       {carouselItems.map((item, index) => {
@@ -371,7 +389,7 @@ export default function HeroCarousel({ items, trailers = {} }: HeroCarouselProps
         data-xp-hero-arrow=""
         whileHover={reduceMotion ? undefined : { scale: 1.08 }}
         whileTap={reduceMotion ? undefined : { scale: 0.92 }}
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 flex size-11 items-center justify-center rounded-full bg-black/40 hover:bg-accent-strong text-white border border-white/8 hover:border-accent opacity-0 group-hover/hero:opacity-100 pointer-coarse:opacity-100 transition-colors duration-300 backdrop-blur-md cursor-pointer"
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 flex size-11 items-center justify-center rounded-full bg-black/40 hover:bg-accent-strong text-white border border-white/8 hover:border-accent opacity-0 group-hover/hero:opacity-100 group-focus-within/hero:opacity-100 pointer-coarse:opacity-100 transition-colors duration-300 pointer-events-none group-hover/hero:pointer-events-auto group-focus-within/hero:pointer-events-auto pointer-coarse:pointer-events-auto backdrop-blur-md cursor-pointer"
         aria-label="Previous Slide"
       >
         <ChevronLeft className="w-5 h-5" />
@@ -381,7 +399,7 @@ export default function HeroCarousel({ items, trailers = {} }: HeroCarouselProps
         data-xp-hero-arrow=""
         whileHover={reduceMotion ? undefined : { scale: 1.08 }}
         whileTap={reduceMotion ? undefined : { scale: 0.92 }}
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 flex size-11 items-center justify-center rounded-full bg-black/40 hover:bg-accent-strong text-white border border-white/8 hover:border-accent opacity-0 group-hover/hero:opacity-100 pointer-coarse:opacity-100 transition-colors duration-300 backdrop-blur-md cursor-pointer"
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 flex size-11 items-center justify-center rounded-full bg-black/40 hover:bg-accent-strong text-white border border-white/8 hover:border-accent opacity-0 group-hover/hero:opacity-100 group-focus-within/hero:opacity-100 pointer-coarse:opacity-100 transition-colors duration-300 pointer-events-none group-hover/hero:pointer-events-auto group-focus-within/hero:pointer-events-auto pointer-coarse:pointer-events-auto backdrop-blur-md cursor-pointer"
         aria-label="Next Slide"
       >
         <ChevronRight className="w-5 h-5" />
@@ -402,7 +420,7 @@ export default function HeroCarousel({ items, trailers = {} }: HeroCarouselProps
             <button
               key={item.id}
               onClick={() => handleDotClick(index)}
-              className="group/dot grid h-11 w-7 cursor-pointer place-items-center"
+              className="group/dot grid h-11 w-11 cursor-pointer place-items-center"
               aria-label={`Go to slide ${index + 1} of ${carouselItems.length}`}
               aria-current={isActive ? "true" : undefined}
             >

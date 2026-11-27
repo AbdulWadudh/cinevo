@@ -19,6 +19,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getSeasonDetailsAction } from "@/app/actions/tmdb-actions";
 import type { TMDBEpisode, TMDBSeasonDetails } from "@/lib/tmdb";
 import { useWatchHistory } from "@/lib/watchStore";
+import { useDialogFocus } from "@/components/ui/useDialogFocus";
+import { activateOnKeyDown } from "@/components/ui/activateOnKeyDown";
 
 interface Season {
 	id: number;
@@ -65,15 +67,12 @@ function OverviewPopup({
 	thumbUrl,
 	onClose,
 }: OverviewPopupProps) {
-	useEffect(() => {
-		const handleKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-		window.addEventListener("keydown", handleKey);
-		return () => window.removeEventListener("keydown", handleKey);
-	}, [onClose]);
+	const dialogRef = useDialogFocus<HTMLDivElement>(true, onClose);
 
 	return (
 		<div
 			className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+			data-season-overlay=""
 			onClick={onClose}
 			style={{ animation: "fadeInOverlay 0.2s ease both" }}
 		>
@@ -82,6 +81,12 @@ function OverviewPopup({
 
 			{/* Card */}
 			<div
+				ref={dialogRef}
+				role="dialog"
+				aria-modal="true"
+				aria-label={`${epName} overview`}
+				tabIndex={-1}
+				data-season-overview=""
 				className="relative z-10 w-full max-w-lg bg-surface/95 border border-white/[0.1] rounded-2xl overflow-hidden shadow-[0_32px_80px_rgba(0,0,0,0.8)]"
 				onClick={(e) => e.stopPropagation()}
 				style={{
@@ -104,8 +109,10 @@ function OverviewPopup({
 					</div>
 					{/* Close */}
 					<button
+						type="button"
 						onClick={onClose}
-						className="absolute top-3 right-3 w-7 h-7 bg-black/60 hover:bg-accent/80 border border-white/10 hover:border-accent rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer"
+						onKeyDown={activateOnKeyDown}
+						className="absolute top-3 right-3 size-11 bg-black/60 hover:bg-accent/80 border border-white/10 hover:border-accent rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer"
 						aria-label="Close"
 					>
 						<X className="w-3.5 h-3.5 text-white" />
@@ -173,6 +180,7 @@ export default function SeasonList({
 		seasonNumber: number;
 		thumbUrl: string;
 	} | null>(null);
+	const closePopup = useCallback(() => setPopup(null), []);
 
 	const sliderRefs = useRef<Record<number, HTMLDivElement | null>>({});
 	const dragStates = useRef<Record<number, DragState>>({});
@@ -385,11 +393,11 @@ export default function SeasonList({
 					epNumber={popup.epNumber}
 					seasonNumber={popup.seasonNumber}
 					thumbUrl={popup.thumbUrl}
-					onClose={() => setPopup(null)}
+					onClose={closePopup}
 				/>
 			)}
 
-			<section className="px-6 md:px-12 pt-12 flex flex-col gap-8 w-full">
+			<section className="px-6 md:px-12 pt-12 flex flex-col gap-8 w-full" data-season-list>
 				{/* Header */}
 				<div
 					className="border-b border-white/[0.08] pb-5 flex flex-col gap-1"
@@ -440,10 +448,17 @@ export default function SeasonList({
 								style={{
 									animationDelay: isVisible ? `${idx * 80}ms` : undefined,
 								}}
-								onClick={() => handleToggleEpisodes(s.season_number)}
 							>
 								{/* ── Season Header Row ── */}
-								<div className="flex flex-col sm:flex-row gap-5 items-start p-5 relative">
+								<div className="group/poster flex flex-col sm:flex-row gap-5 items-start p-5 relative">
+									<button
+										type="button"
+										className="season-card-toggle absolute inset-0 z-10 cursor-pointer rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+										aria-expanded={isExpanded}
+										aria-label={`${isExpanded ? "Collapse" : "Expand"} ${s.name}`}
+										onClick={() => void handleToggleEpisodes(s.season_number)}
+										onKeyDown={activateOnKeyDown}
+									/>
 									{/* Expand indicator (top-right corner) */}
 									<div className="season-expand-indicator absolute top-4 right-4 opacity-0 transition-opacity duration-300 flex items-center gap-1 text-[9px] font-extrabold tracking-widest text-muted uppercase">
 										{isLoading ? (
@@ -456,7 +471,7 @@ export default function SeasonList({
 									</div>
 
 									{/* Poster */}
-									<div className="w-24 sm:w-[88px] aspect-[2/3] rounded-xl overflow-hidden bg-surface flex-none relative shadow-xl border border-white/[0.06] group/poster transition-all duration-300">
+									<div className="w-24 sm:w-[88px] aspect-[2/3] rounded-xl overflow-hidden bg-surface flex-none relative shadow-xl border border-white/[0.06] transition-all duration-300">
 										<Image
 											src={posterUrl}
 											alt={s.name}
@@ -550,7 +565,6 @@ export default function SeasonList({
 									(isExpanded && loadedSeasons[s.season_number])) && (
 									<div
 										className="episodes-expand border-t border-white/[0.05] bg-black/20"
-										onClick={(e) => e.stopPropagation()} // prevent card toggle when interacting with episodes
 									>
 										<div className="p-5 flex flex-col gap-4">
 											{/* Panel header */}
@@ -691,9 +705,13 @@ export default function SeasonList({
 																			)}
 																		</div>
 																		{/* Overview — click opens popup */}
-																		<p
-																			className="text-xs text-muted leading-relaxed line-clamp-2 cursor-pointer hover:text-fg-secondary transition-colors duration-150"
+																		<button
+																			type="button"
+																			className="block w-full text-left text-xs text-muted leading-relaxed line-clamp-2 cursor-pointer hover:text-fg-secondary transition-colors duration-150"
 																			title="Click to read full overview"
+																			aria-haspopup="dialog"
+																			aria-label={`Read full overview for episode ${ep.episode_number}`}
+																			onKeyDown={activateOnKeyDown}
 																			onClick={(e) => {
 																				e.preventDefault();
 																				e.stopPropagation();
@@ -712,7 +730,7 @@ export default function SeasonList({
 																		>
 																			{ep.overview ||
 																				"No episode overview available."}
-																		</p>
+																		</button>
 																	</div>
 
 																	{/* Right: play circle */}

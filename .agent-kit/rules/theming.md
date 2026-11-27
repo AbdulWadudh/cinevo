@@ -11,3 +11,10 @@
 3. **Interactive elements take the active franchise's accent.** Load More buttons,
    pagination spinners, tags, back buttons and play overlays theme dynamically; the global
    red is the fallback, not the default.
+4. **Experience typography stays in Theme Studio.** An experience selects `fontHeading` and
+   `fontBody` tokens; never wire an experience-only face directly with `next/font`. Self-hosted
+   faces are registered in `src/lib/theme/studio/fonts.ts` and CSS consumes `--font-heading` /
+   `--font-body`, so Studio overrides still reach every surface.
+5. **Cinevo Sketch cards share one contract.** Movie, person and radio cards keep the taped ink
+   frame, hard shadow and lift/rotate hover. Movie title/year captions and overlay badges are
+   hidden; person names remain. Every surface reads the Studio-backed `--cs-*` tokens.

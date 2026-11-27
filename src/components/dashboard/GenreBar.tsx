@@ -31,13 +31,14 @@ export default function GenreBar({
   }
 
   return (
-    <div className="w-full px-6 md:px-12 mb-8 overflow-x-auto scrollbar-hide flex gap-2.5 py-1">
+    <div className="w-full px-6 md:px-12 mb-8 overflow-x-auto scrollbar-hide flex gap-2.5 py-1" data-sketch-chips>
       {displayGenres.map((genre) => {
         const active = selectedGenreId === genre.id;
         return (
           <button
             key={genre.name}
             onClick={() => onGenreSelect(genre.id)}
+            aria-pressed={active}
             className={`flex-none px-4.5 py-2 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer ${
               active 
                 ? "bg-accent-strong border-accent text-white shadow-[0_4px_15px_rgba(var(--accent-rgb),0.35)]" 

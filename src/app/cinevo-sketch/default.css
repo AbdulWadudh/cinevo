@@ -1,0 +1,82 @@
+html[data-experience="cinevo-sketch"] [data-xp-hero] { background: var(--cs-paper); }
+html[data-experience="cinevo-sketch"] [data-xp-hero] img { filter: saturate(0.88) contrast(0.96); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-gradient] { display: none; }
+html[data-experience="cinevo-sketch"] [data-xp-hero-copy] {
+  right: auto;
+  bottom: 120px;
+  left: 32px;
+  max-width: 620px;
+  padding: 0;
+  color: var(--cs-paper);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+html[data-experience="cinevo-sketch"] [data-xp-hero-badge] { color: var(--cs-ink); background: var(--cs-note-yellow); border: 1.5px solid var(--cs-ink); animation: none; }
+html[data-experience="cinevo-sketch"] [data-xp-hero-title] { color: var(--cs-paper); font: 700 clamp(2.8rem, 4.8vw, 4.8rem)/0.94 var(--font-heading), cursive; letter-spacing: -0.04em; text-shadow: 0 3px 18px rgba(0, 0, 0, 0.82); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-meta],
+html[data-experience="cinevo-sketch"] [data-xp-hero-copy] > p { color: var(--cs-paper); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-copy] > p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+html[data-experience="cinevo-sketch"] [data-xp-hero-primary] { color: var(--cs-ink); background: var(--cs-note-yellow); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-primary]:hover { color: var(--cs-ink); background: var(--cs-note-yellow-soft); box-shadow: var(--cs-shadow-lg); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-secondary] { color: var(--cs-ink); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); backdrop-filter: none; }
+html[data-experience="cinevo-sketch"] [data-xp-hero-secondary]:hover { color: var(--cs-ink); background: var(--cs-note-yellow-soft); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-arrow] { color: var(--cs-ink); background: var(--cs-paper); border: 2px solid var(--cs-ink); box-shadow: var(--cs-shadow-sm); backdrop-filter: none; }
+html[data-experience="cinevo-sketch"] [data-xp-hero-arrow]:hover { color: var(--cs-ink); background: var(--cs-note-yellow); border-color: var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-dots] .bg-white\/40 { background: var(--cs-ink-soft); }
+html[data-experience="cinevo-sketch"] main h2 { color: var(--cs-ink); font: 700 clamp(2rem, 3.6vw, 3.2rem)/1 var(--font-heading), cursive; letter-spacing: -0.025em; }
+html[data-experience="cinevo-sketch"] main .border-y { border-color: var(--cs-ink-soft); }
+html[data-experience="cinevo-sketch"] main .bg-linear-to-r { background: var(--cs-paper-2); }
+html[data-experience="cinevo-sketch"] .text-accent { color: var(--cs-red-ink); }
+html[data-experience="cinevo-sketch"] [data-sketch-chips] { padding-block: 10px; margin-bottom: 32px; }
+html[data-experience="cinevo-sketch"] [data-sketch-chips] button { min-height: 44px; color: var(--cs-pencil); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
+html[data-experience="cinevo-sketch"] [data-sketch-chips] button:hover { color: var(--cs-ink); background: var(--cs-note-yellow-soft); border-color: var(--cs-ink); transform: translateY(-2px) rotate(-1deg); }
+html[data-experience="cinevo-sketch"] [data-sketch-chips] .bg-accent-strong { color: var(--cs-paper); background: var(--cs-red-ink); border-color: var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-sketch-hubs] .grid > a > div { background: var(--cs-paper-2) !important; background-image: none !important; border: 2px solid var(--cs-ink); border-radius: var(--cs-wob); box-shadow: var(--cs-shadow); backdrop-filter: none; }
+html[data-experience="cinevo-sketch"] [data-sketch-hubs] .grid > a:hover > div { border-color: var(--cs-ink) !important; box-shadow: var(--cs-shadow-lg) !important; rotate: -0.8deg; }
+html[data-experience="cinevo-sketch"] [data-sketch-hubs] .text-white { color: var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-sketch-hubs] .bg-white { background: var(--cs-paper-2); }
+html[data-experience="cinevo-sketch"] [data-sketch-hubs] [class*="bg-["] { display: none; }
+html[data-experience="cinevo-sketch"] [data-sketch-daily] .rounded-2xl { background: var(--cs-paper-2); background-image: none !important; border: 2px solid var(--cs-ink); border-radius: var(--cs-wob); box-shadow: var(--cs-shadow); }
+html[data-experience="cinevo-sketch"] [data-sketch-daily] button.rounded-2xl { background: var(--cs-note-yellow); }
+html[data-experience="cinevo-sketch"] [data-sketch-auth] > div:last-child { background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-wob); box-shadow: var(--cs-shadow-lg); backdrop-filter: none; }
+html[data-experience="cinevo-sketch"] [data-sketch-auth] input { color: var(--cs-ink); background: var(--cs-note-blue); border: 2px solid var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-sketch-auth] label > span:first-child,
+html[data-experience="cinevo-sketch"] [data-sketch-auth] .text-muted { color: var(--cs-pencil); }
+html[data-experience="cinevo-sketch"] [data-sketch-auth] button.bg-white { color: var(--cs-ink); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-sketch-profile] .text-white { color: var(--cs-ink) !important; }
+html[data-experience="cinevo-sketch"] [data-sketch-profile] :is(.text-muted, .text-fg-secondary) { color: var(--cs-pencil); }
+html[data-experience="cinevo-sketch"] [data-sketch-profile] section { background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-wob); box-shadow: var(--cs-shadow); }
+html[data-experience="cinevo-sketch"] [data-sketch-profile] button[role="tab"]:hover { color: var(--cs-ink); background: var(--cs-note-yellow-soft); }
+html[data-experience="cinevo-sketch"] [data-sketch-profile] button[role="tab"][aria-selected="true"] { color: var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-sketch-profile] button[role="tab"][aria-selected="true"] > span.absolute.inset-0 { background: var(--cs-note-yellow); border-color: var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-sketch-profile] input { color: var(--cs-ink); background: var(--cs-note-blue); border: 2px solid var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-sketch-layout-picker] button { color: var(--cs-ink); background: var(--cs-paper-2) !important; border: 2px solid var(--cs-ink); border-radius: var(--cs-wob); }
+html[data-experience="cinevo-sketch"] [data-sketch-layout-picker] button[aria-pressed="true"] { background: var(--cs-note-yellow) !important; border-color: var(--cs-ink) !important; box-shadow: var(--cs-shadow); }
+html[data-experience="cinevo-sketch"] [data-sketch-layout-picker] .text-muted,
+html[data-experience="cinevo-sketch"] [aria-labelledby="theme-studio-title"] .text-muted { color: var(--cs-pencil) !important; opacity: 1 !important; }
+html[data-experience="cinevo-sketch"] [data-sonner-toaster] { --normal-bg: var(--cs-paper); --normal-text: var(--cs-ink); --description-color: var(--cs-pencil); }
+html[data-experience="cinevo-sketch"] [data-sonner-toast] [data-description] { color: var(--cs-pencil) !important; opacity: 1 !important; }
+html[data-experience="cinevo-sketch"] [data-custom-select] > button { min-height: 44px; color: var(--cs-ink); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
+html[data-experience="cinevo-sketch"] [data-custom-select] > button[aria-expanded="true"] { background: var(--cs-note-yellow); border-color: var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-custom-select] ul { background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-wob); box-shadow: var(--cs-shadow); backdrop-filter: none; }
+html[data-experience="cinevo-sketch"] [data-custom-select] [role="option"] { min-height: 44px; color: var(--cs-ink); background: transparent; }
+html[data-experience="cinevo-sketch"] [data-custom-select] [role="option"]:hover { color: var(--cs-ink); background: var(--cs-note-yellow-soft); }
+html[data-experience="cinevo-sketch"] [data-custom-select] [role="option"][aria-selected="true"] { color: var(--cs-red-ink); background: var(--cs-note-yellow); }
+html[data-experience="cinevo-sketch"] [data-sketch-detail] { color: var(--cs-ink); background: var(--cs-paper); }
+html[data-experience="cinevo-sketch"] [data-sketch-detail] > div { background: var(--cs-paper) !important; background-image: none !important; }
+html[data-experience="cinevo-sketch"] [data-sketch-detail] :is(h1, h2) { color: var(--cs-ink); font-family: var(--font-heading), cursive; text-shadow: none; }
+html[data-experience="cinevo-sketch"] [data-sketch-detail] .player-stage { box-shadow: none; border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); }
+html[data-experience="cinevo-sketch"] [data-sketch-player-section] { max-width: 1280px; margin-inline: auto; padding: 4.75rem 12px 12px; }
+html[data-experience="cinevo-sketch"] [data-sketch-player-section] [data-player-controls] { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+html[data-experience="cinevo-sketch"] [data-sketch-kicker] { display: none; }
+html[data-experience="cinevo-sketch"] [data-sketch-detail] .bg-gold { color: var(--cs-ink); background: var(--cs-note-yellow); }
+html[data-experience="cinevo-sketch"] [data-sketch-detail] .rounded-full { border-radius: var(--cs-radius-sm); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-primary]:hover,
+html[data-experience="cinevo-sketch"] [data-xp-hero-secondary]:hover { transform: translateY(-2px) rotate(-1deg); box-shadow: var(--cs-shadow); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-primary]:active,
+html[data-experience="cinevo-sketch"] [data-xp-hero-secondary]:active { transform: translateY(1px) scale(0.98); }
+@media (max-width: 640px) {
+  html[data-experience="cinevo-sketch"] [data-xp-hero-copy] { right: 18px; bottom: 80px; left: 18px; max-width: none; padding: 0; }
+  html[data-experience="cinevo-sketch"] [data-xp-hero-title] { font-size: clamp(2.6rem, 12vw, 4rem); }
+}

@@ -50,7 +50,7 @@ export default function ContinueWatching() {
 	if (progressList.length === 0) return null;
 
 	return (
-		<section className="px-6 md:px-12 mb-10 w-full animate-fade-in">
+		<section className="px-6 md:px-12 mb-10 w-full animate-fade-in" data-sketch-continue-watching="">
 			<div className="flex items-center justify-between mb-4">
 				<h2 className="font-display text-xl md:text-2xl font-bold tracking-tight">
 					Continue Watching
@@ -101,6 +101,7 @@ export default function ContinueWatching() {
 							>
 								<Link href={watchUrl} className="block cursor-pointer">
 									{/* Card Image Container */}
+									<div className="relative" data-continue-poster-frame="">
 									<div
 										data-hover-media
 										className="relative aspect-[16/10] bg-surface rounded-lg overflow-hidden border border-white/[0.04] shadow-md hover:border-accent hover:-translate-y-1 transition-all duration-300"
@@ -120,7 +121,7 @@ export default function ContinueWatching() {
 
 										{/* Progress Fill Bar (only when there's real progress) */}
 										{percent > 0 && (
-											<div className="absolute bottom-0 left-0 right-0 h-1.5 bg-white/20">
+											<div className="absolute bottom-0 left-0 right-0 h-1.5 bg-white/20" data-continue-progress="">
 												<div
 													style={{ width: `${percent}%` }}
 													className="h-full bg-accent-strong rounded-r-md transition-all duration-300"
@@ -130,7 +131,7 @@ export default function ContinueWatching() {
 
 										{/* Remaining Time Overlay (only when there's real progress) */}
 										{percent > 0 && (
-											<div className="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-semibold text-fg-secondary">
+											<div className="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-semibold text-fg-secondary" data-continue-progress-label="">
 												{percent}% watched
 											</div>
 										)}
@@ -164,6 +165,7 @@ export default function ContinueWatching() {
 										/>
 									</div>
 
+									</div>
 									{/* Card Meta Content */}
 									<div className="pt-2 px-1">
 										<h3 className="text-xs sm:text-sm font-semibold truncate text-fg group-hover:text-accent transition-colors">

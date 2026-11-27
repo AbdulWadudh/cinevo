@@ -5,8 +5,8 @@
 Cinevo is a streaming front-end for movies, TV and live radio — not a catalogue with links.
 Trailers play inline on the hero, cards preview under the cursor, watch history follows you
 between devices, the TV D-pad works, and a live-radio wing carries its own player. Two Studio
-axes repaint the site: four clone experiences (Cinevo, Netflix, Disney+ Hotstar, Apple TV+) and
-a theme/typography/radius panel.
+axes repaint the site: five experiences (Cinevo, Netflix, Disney+ Hotstar, Apple TV+ and Cinevo Sketch)
+and a theme/typography/radius panel.
 
 ## 🧱 Stack
 
@@ -103,10 +103,11 @@ a mini player that follows you across the app; dead-stream skip and admin modera
 **Personal** — local-first watch history that syncs across devices, Continue Watching, ratings,
 Mark as watched, wishlist, and an episode-notification bell.
 
-**Platform** — Switch to Experience (four structural clones, not recolours); Theme Studio with
-palettes, colour tokens, fonts, radius, elevation, detail layout, card effect (a decayed accent
-edge at rest) and hero carousel (standard or a CardSwap deck); PWA, Web Push, TV D-pad spatial
-navigation, themed toasts and loaders, per-title share cards, and `prefers-reduced-motion` support.
+**Platform** — Switch to Experience (five structural clones, not recolours: Cinevo, Netflix,
+Disney+ Hotstar, Apple TV+ and the hand-drawn Cinevo Sketch); Theme Studio with palettes, colour
+tokens, fonts, radius, elevation, detail layout, card effect (a decayed accent edge at rest) and
+hero carousel (standard or a CardSwap deck); PWA, Web Push, TV D-pad spatial navigation, themed
+toasts and loaders, per-title share cards, and `prefers-reduced-motion` support.
 
 **Admin** — overview dashboard, provider management, report triage, and radio catalogue
 moderation.

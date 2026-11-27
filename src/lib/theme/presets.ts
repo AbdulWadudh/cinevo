@@ -88,6 +88,13 @@ const NATURAL_ELEVATION: Elevation = {
   elevationXl: "0 25px 50px -12px rgba(0,0,0,0.25)",
 };
 
+const SKETCH_ELEVATION: Elevation = {
+  elevationSm: "2px 2px 0 #2a2620",
+  elevation: "3px 4px 0 #2a2620",
+  elevationLg: "5px 6px 0 #2a2620",
+  elevationXl: "8px 9px 0 #2a2620",
+};
+
 export const ELEVATION_PRESETS: ElevationPreset[] = [
   {
     id: "none",
@@ -115,6 +122,7 @@ export const ELEVATION_PRESETS: ElevationPreset[] = [
       elevationXl: "0 32px 64px -12px rgba(0,0,0,0.4)",
     },
   },
+  { id: "sketch", label: "Sketch", tokens: SKETCH_ELEVATION },
 ];
 
 const HARD_ELEVATION: Elevation = {
@@ -146,6 +154,8 @@ const ROBOTO = "'Roboto', ui-sans-serif, system-ui, sans-serif";
 const APPLE_SYSTEM =
   "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif";
 const JETBRAINS_MONO = "'JetBrains Mono', ui-monospace, monospace";
+const SHANTELL_SANS = "'Shantell Sans', ui-sans-serif, system-ui, sans-serif";
+const CAVEAT = "'Caveat', ui-serif, Georgia, serif";
 
 interface PresetSeed {
   id: string;
@@ -742,6 +752,39 @@ export const themePresets: ThemeDefinition<CinevoTokens>[] = [
       fontHeading: APPLE_SYSTEM,
       fontBody: APPLE_SYSTEM,
       ...APPLE_ELEVATION,
+    },
+  },
+  {
+    id: "cinevo-sketch",
+    name: "Cinevo Sketch",
+    description: "Warm paper, dark ink, taped notes and handwritten headings",
+    tokens: {
+      canvas: "#fcfaf5",
+      surface: "#fffdf8",
+      card: "#ffffff",
+      border: "#2a2620",
+      bgElevated: "#f3efe5",
+      surfaceHover: "#fff3a8",
+      textPrimary: "#2a2620",
+      textSecondary: "#6f6857",
+      textMuted: "#6b6355",
+      primary: "#d9472f",
+      primaryHover: "#e35a43",
+      accentStrong: "#d9472f",
+      accentStrongHover: "#b93825",
+      accentRgb: "217, 71, 47",
+      secondary: "#2f5bd3",
+      accent: "#d9472f",
+      success: "#2f9e5b",
+      danger: "#d9472f",
+      warning: "#e0a92b",
+      gold: "#e0a92b",
+      blue: "#2f5bd3",
+      emerald: "#2f9e5b",
+      radius: "0.5rem",
+      fontHeading: CAVEAT,
+      fontBody: SHANTELL_SANS,
+      ...SKETCH_ELEVATION,
     },
   },
 ];

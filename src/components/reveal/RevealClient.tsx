@@ -176,6 +176,7 @@ export default function RevealClient({
 					</button>
 					<button
 						onClick={() => setShowPrefs((s) => !s)}
+					data-sketch-secondary-action=""
 						className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold border transition-all active:scale-95 cursor-pointer ${showPrefs ? "bg-accent/15 border-accent/40 text-accent" : "bg-white/[0.06] border-white/[0.12] text-fg hover:bg-white/[0.12]"}`}
 					>
 						<SlidersHorizontal className="w-4 h-4" /> Pick with Preference

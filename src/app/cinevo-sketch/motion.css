@@ -1,0 +1,73 @@
+@keyframes cs-cursor-cross {
+  0%, 8% { transform: translate(0, 0); }
+  28%, 52% { transform: translate(48cqw, -12cqw); }
+  72% { transform: translate(70cqw, -18cqw); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes cs-poster-fly {
+  0%, 14% { opacity: 0; transform: translateY(6px) scale(0.6) rotate(-8deg); }
+  24%, 50% { opacity: 1; transform: translate(0, 0) scale(1) rotate(-3deg); }
+  64% { opacity: 1; transform: translate(38cqw, -8cqw) scale(0.9) rotate(8deg); }
+  72%, 100% { opacity: 0; transform: translate(38cqw, -8cqw) scale(0.7) rotate(8deg); }
+}
+@keyframes cs-note-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@keyframes cs-ring {
+  0%, 2%, 22%, 100% { transform: rotate(6deg); }
+  4% { transform: rotate(1deg); }
+  6% { transform: rotate(10deg); }
+}
+@keyframes cs-scene-in {
+  from { opacity: 0.4; clip-path: inset(0 0 100% 0 round 18px); }
+  to { opacity: 1; clip-path: inset(0 round 18px); }
+}
+html[data-experience="cinevo-sketch"] .cs-scene { animation: cs-scene-in 800ms var(--xp-ease) both; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-experience="cinevo-sketch"] *,
+  html[data-experience="cinevo-sketch"] *::before,
+  html[data-experience="cinevo-sketch"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html[data-experience="cinevo-sketch"] .cs-cursor,
+  html[data-experience="cinevo-sketch"] .cs-flying-poster { display: none; }
+  html[data-experience="cinevo-sketch"] [data-xp-row] { animation: none !important; opacity: 1; transform: none; }
+}
+@media (max-width: 900px) {
+  html[data-experience="cinevo-sketch"] .cs-hero { grid-template-columns: 1fr; min-height: auto; padding-top: 42px; text-align: center; }
+  html[data-experience="cinevo-sketch"] .cs-title { max-width: none; }
+  html[data-experience="cinevo-sketch"] .cs-lede { margin-inline: auto; }
+  html[data-experience="cinevo-sketch"] .cs-actions,
+  html[data-experience="cinevo-sketch"] .cs-trust { justify-content: center; }
+  html[data-experience="cinevo-sketch"] .cs-scene { width: 100%; max-width: 580px; min-height: 400px; margin-inline: auto; }
+  html[data-experience="cinevo-sketch"] .cs-pair-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-experience="cinevo-sketch"] [data-xp-detail="cinevo-sketch"] .xp-detail-hero { grid-template-columns: 1fr; padding-top: 104px; }
+  html[data-experience="cinevo-sketch"] [data-xp-detail="cinevo-sketch"] .xp-detail-art { min-height: 320px; }
+  html[data-experience="cinevo-sketch"] [data-xp-detail="cinevo-sketch"] .xp-detail-inner { max-width: 40rem; }
+  html[data-experience="cinevo-sketch"] [data-xp-detail="cinevo-sketch"] .xp-mlt-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-experience="cinevo-sketch"] .cs-cast-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  html[data-experience="cinevo-sketch"] .cs-hero { padding-inline: 18px; }
+  html[data-experience="cinevo-sketch"] .cs-title { font-size: clamp(3.7rem, 18vw, 5.2rem); }
+  html[data-experience="cinevo-sketch"] .cs-scene { min-height: 330px; border-width: 2px; box-shadow: var(--cs-shadow-xl); }
+  html[data-experience="cinevo-sketch"] .cs-window { border-width: 2px; box-shadow: var(--cs-shadow-lg); }
+  html[data-experience="cinevo-sketch"] .cs-window-bar { height: 17px; padding-inline: 5px; }
+  html[data-experience="cinevo-sketch"] .cs-screen { inset: 17px 0 0; }
+  html[data-experience="cinevo-sketch"] .cs-sticky { padding: 7px 8px; }
+  html[data-experience="cinevo-sketch"] .cs-doodle--three { display: none; }
+  html[data-experience="cinevo-sketch"] .cs-pair-grid { grid-template-columns: 1fr; }
+  html[data-experience="cinevo-sketch"] .cs-section { padding-inline: 18px; }
+  html[data-experience="cinevo-sketch"] [data-xp-row] { padding-inline: 18px !important; }
+  html[data-experience="cinevo-sketch"] [data-xp-detail="cinevo-sketch"] .xp-detail-hero { padding-inline: 18px; }
+  html[data-experience="cinevo-sketch"] [data-xp-detail="cinevo-sketch"] .xp-detail-title { font-size: clamp(3.6rem, 17vw, 5rem); }
+  html[data-experience="cinevo-sketch"] [data-xp-detail="cinevo-sketch"] .xp-detail-player { width: calc(100% - 36px); margin: 18px auto 48px; padding: 8px; }
+  html[data-experience="cinevo-sketch"] [data-xp-detail="cinevo-sketch"] .xp-mlt-rail { grid-template-columns: 1fr; }
+  html[data-experience="cinevo-sketch"] .cs-cast-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xp-footer-twin .cs-footer-brand { align-items: flex-start; flex-direction: column; }
+}

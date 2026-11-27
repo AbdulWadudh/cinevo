@@ -103,6 +103,23 @@ export default function ExperienceFooter() {
     );
   }
 
+  if (active.id === "cinevo-sketch") {
+    return (
+      <footer className="xp-footer xp-footer-twin">
+        <h2 className="cs-footer-title">Explore Cinevo.</h2>
+        <nav className="cs-footer-links" aria-label="Footer navigation">
+          {SITE_LINKS.map(([label, href]) => (
+            <Link key={label} href={href}>{label}</Link>
+          ))}
+        </nav>
+        <div className="cs-footer-brand">
+          <ExperienceBrand />
+          <p>{site.copyright}</p>
+        </div>
+      </footer>
+    );
+  }
+
   return (
     <footer className="mt-12 border-t border-border px-6 py-5 md:px-12">
       <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">

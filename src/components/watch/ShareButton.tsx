@@ -1,7 +1,7 @@
 "use client";
 
+import { Check, Share2 } from "lucide-react";
 import React, { useState } from "react";
-import { Share2, Check } from "lucide-react";
 
 interface ShareButtonProps {
   title: string;
@@ -38,6 +38,7 @@ export default function ShareButton({ title }: ShareButtonProps) {
     <button
       onClick={handleShare}
       aria-label="Share"
+      data-sketch-action=""
       className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold bg-transparent text-fg-secondary border border-border hover:border-fg-secondary hover:text-fg transition-all cursor-pointer"
     >
       {copied ? (

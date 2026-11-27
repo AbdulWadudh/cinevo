@@ -1,15 +1,15 @@
 "use client";
 
-import { useCallback } from "react";
-import { useRouter } from "next/navigation";
 import { Check, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { useRouter } from "next/navigation";
+import { useCallback } from "react";
 import { toast } from "sonner";
 import PanelCard from "@/components/profile/PanelCard";
 import {
   EXPERIENCES,
-  getExperience,
   type ExperienceId,
+  getExperience,
 } from "@/lib/theme/experiences";
 import { useTheme } from "@/lib/theme/studio/provider";
 
@@ -74,7 +74,7 @@ export function ExperienceGrid({
   );
 
   return (
-    <div className={`grid gap-2.5 ${compact ? "grid-cols-2" : "grid-cols-2 xl:grid-cols-4"}`}>
+    <div className={`grid gap-2.5 ${compact ? "grid-cols-2" : "grid-cols-2 xl:grid-cols-5"}`}>
       {EXPERIENCES.map((entry, index) => {
         const active = entry.id === experience;
         return (
@@ -89,7 +89,7 @@ export function ExperienceGrid({
             transition={{ duration: 0.28, ease: "easeOut", delay: index * 0.05 }}
             whileHover={reduceMotion ? undefined : { y: -3 }}
             whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-            className={`xp-choice group relative flex min-h-11 flex-col overflow-hidden rounded-xl border p-2.5 text-left transition-colors ${
+            className={`xp-choice group relative flex min-h-11 flex-col overflow-hidden rounded-xl border p-2.5 text-left transition-colors ${entry.id === "cinevo-sketch" ? "xp-choice-sketch" : ""} ${
               active
                 ? "border-accent/60 bg-accent/10"
                 : "border-white/8 bg-bg/40 hover:border-white/20"

@@ -41,7 +41,7 @@ export default async function RevealPage() {
   topTV.forEach((m) => add(m, "tv"));
 
   return (
-    <div className="flex-1 w-full bg-bg min-h-screen overflow-x-hidden">
+    <div className="flex-1 w-full bg-bg min-h-screen overflow-x-hidden" data-sketch-reveal="">
       <Nav />
       <RevealClient pool={pool} />
     </div>

@@ -1,0 +1,20 @@
+html[data-experience="cinevo-sketch"] [data-title-preview] { color: var(--cs-ink); background: var(--cs-paper) !important; border: 2px solid var(--cs-ink) !important; border-radius: var(--cs-wob) !important; box-shadow: var(--cs-shadow-xl) !important; backdrop-filter: none !important; rotate: -0.6deg; }
+html[data-experience="cinevo-sketch"] [data-title-preview] .bg-linear-to-t { display: none; }
+html[data-experience="cinevo-sketch"] [data-title-preview] .bg-black\/70 { color: var(--cs-ink); background: var(--cs-note-yellow); border: 1px solid var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-title-preview] .p-4 { padding: 16px; }
+html[data-experience="cinevo-sketch"] [data-title-preview] .p-4 > div:first-child :is(a[aria-label^="Watch "], button[aria-label]) { width: 40px; height: 40px; color: var(--cs-ink); background: transparent; border: 2px solid var(--cs-ink); box-shadow: none; transition: transform var(--cs-fast) var(--cs-ease), box-shadow var(--cs-fast) var(--cs-ease), background var(--cs-fast), color var(--cs-fast); }
+html[data-experience="cinevo-sketch"] [data-title-preview] .p-4 > div:first-child .bg-accent-strong { color: var(--cs-paper) !important; background: var(--cs-red-ink) !important; border-color: var(--cs-red-ink); box-shadow: var(--cs-shadow-sm); }
+html[data-experience="cinevo-sketch"] [data-title-preview] .p-4 > div:first-child :is(a[aria-label^="Watch "], button[aria-label]):hover { color: var(--cs-paper); background: var(--cs-red-ink); border-color: var(--cs-red-ink); box-shadow: var(--cs-shadow); transform: translateY(-2px) rotate(-3deg); }
+html[data-experience="cinevo-sketch"] [data-title-preview] .p-4 > div:first-child :is(a[aria-label^="Watch "], button[aria-label]):active { transform: translateY(1px) scale(0.96); }
+html[data-experience="cinevo-sketch"] [data-title-preview] .p-4 p.font-display { color: var(--cs-ink); font: 700 1.65rem/1 var(--font-heading), cursive; }
+html[data-experience="cinevo-sketch"] [data-title-preview] .p-4 .text-muted,
+html[data-experience="cinevo-sketch"] [data-title-preview] .p-4 .text-fg-secondary { color: var(--cs-pencil); }
+html[data-experience="cinevo-sketch"] [data-title-preview] .p-4 .flex.flex-wrap .rounded-full.border { color: var(--cs-ink); background: var(--cs-note-blue); border: 1.5px dashed var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-title-preview] .p-4 .line-clamp-3 { color: var(--cs-pencil); }
+html[data-experience="cinevo-sketch"] [data-title-preview] .border-t { border-color: var(--cs-ink-soft); }
+html[data-experience="cinevo-sketch"] [data-title-preview] .border-t p { color: var(--cs-pencil); font: 700 1.15rem/1 var(--font-heading), cursive; text-transform: none; letter-spacing: 0; }
+html[data-experience="cinevo-sketch"] [data-title-preview] .border-t .rounded-\(--radius-card\) { border: 1.5px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
+html[data-experience="cinevo-sketch"] [data-title-preview] .border-t button { width: 28px; height: 28px; color: var(--cs-ink); background: transparent; border: 1.5px solid transparent; box-shadow: none; }
+html[data-experience="cinevo-sketch"] [data-title-preview] .border-t button:hover { background: var(--cs-note-yellow); border-color: var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-title-preview] a.mt-3 { min-height: 40px; color: var(--cs-ink); background: var(--cs-note-yellow); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
+html[data-experience="cinevo-sketch"] [data-title-preview] a.mt-3:hover { background: var(--cs-note-yellow-soft); transform: translateY(-2px) rotate(-1deg); box-shadow: var(--cs-shadow); }

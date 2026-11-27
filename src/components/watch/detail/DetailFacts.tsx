@@ -39,11 +39,12 @@ export default function DetailFacts({
           <h3 className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted">
             Keywords
           </h3>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" data-sketch-tags="">
             {keywords.map((keyword) => (
               <Link
                 key={keyword}
                 href={`/search?q=${encodeURIComponent(keyword)}`}
+                data-sketch-tag=""
                 className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-fg-secondary transition-colors hover:border-accent hover:text-accent"
               >
                 {keyword}

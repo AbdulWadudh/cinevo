@@ -20,6 +20,7 @@ export default function BackButton({
     <button
       type="button"
       onClick={() => router.push(fallback)}
+      data-sketch-back=""
       className={
         className ??
         "inline-flex items-center gap-1.5 text-xs text-fg-secondary bg-white/[0.04] border border-white/[0.06] hover:bg-white/[0.08] hover:text-fg px-3.5 py-2 rounded-lg transition-all cursor-pointer"

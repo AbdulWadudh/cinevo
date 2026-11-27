@@ -58,6 +58,7 @@ export default function WishlistButton({
   return (
     <button 
       onClick={handleToggle}
+      data-sketch-action=""
       className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold transition-all border cursor-pointer ${
         exists 
           ? "border-success text-success bg-success/10 hover:bg-success/15" 

@@ -170,7 +170,7 @@ export default async function WatchPage({ params, searchParams }: PageProps) {
   // The clone experiences get their own title page: service-native backdrop,
   // actions and metadata, then episodes / More Like This / About. Cinevo keeps
   // the layout below untouched.
-  if (themeState.experience !== "cinevo") {
+  if (themeState.experience !== "cinevo" && themeState.experience !== "cinevo-sketch") {
     return (
       <DetailPage
         variant={themeState.experience as DetailVariant}
@@ -216,7 +216,7 @@ export default async function WatchPage({ params, searchParams }: PageProps) {
 
   const Layout = LAYOUT_COMPONENTS[themeState.detailLayout];
 
-  return (
+  const layout = (
     <Layout
       details={details}
       cast={cast}
@@ -238,4 +238,8 @@ export default async function WatchPage({ params, searchParams }: PageProps) {
       tagHoverClass={tagHoverClass}
     />
   );
+
+  return themeState.experience === "cinevo-sketch" ? (
+    <div data-sketch-detail="" className="contents">{layout}</div>
+  ) : layout;
 }

@@ -36,7 +36,7 @@ export default function CastSection({ cast }: CastSectionProps) {
 									name={c.name}
 									character={c.character}
 									profilePath={c.profile_path}
-									className="block text-center group cursor-pointer hover:scale-105 transition-all duration-350 p-2 rounded-2xl"
+									className="sketch-card sketch-person-card block text-center group cursor-pointer hover:scale-105 transition-all duration-350 p-2 rounded-2xl"
 								>
 									<Link href={`/person/${c.id}`} className="block">
 										{/* Portrait photo */}

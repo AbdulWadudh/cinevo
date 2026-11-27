@@ -151,6 +151,7 @@ export default function RadioMiniPlayer() {
               type="button"
               onClick={player.stop}
               aria-label="Stop radio"
+              data-radio-close=""
               whileHover={reduceMotion ? undefined : { scale: 1.15, rotate: 90 }}
               whileTap={reduceMotion ? undefined : { scale: 0.85 }}
               transition={{ type: "spring", stiffness: 400, damping: 22 }}

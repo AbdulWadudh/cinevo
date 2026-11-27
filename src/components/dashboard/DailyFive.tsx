@@ -58,7 +58,7 @@ export default function DailyFive({
 	if (items.length < 5) return null;
 
 	return (
-		<section className="px-6 md:px-12 mb-12" aria-labelledby="daily-five-title">
+		<section className="px-6 md:px-12 mb-12" aria-labelledby="daily-five-title" data-sketch-daily>
 			<div className="mb-5 flex items-end justify-between gap-4">
 				<div>
 					<h2

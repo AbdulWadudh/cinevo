@@ -100,6 +100,7 @@ export default function NotificationBell({
 			<button
 				onClick={() => setOpen((o) => !o)}
 				aria-label="Notifications"
+				data-xp-nav-action=""
 				className="p-2 text-fg-secondary hover:text-fg hover:bg-white/[0.06] rounded-full transition-all relative cursor-pointer"
 			>
 				<Bell className="w-5 h-5" />

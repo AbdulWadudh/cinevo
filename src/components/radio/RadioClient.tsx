@@ -1001,7 +1001,7 @@ function RadioHeader({
   return (
     // No ambient blur blob here: clipping a `blur-3xl` glow against the
     // section edge left a hard horizontal seam across the band.
-    <section className={`${GUTTER} relative pb-3 pt-4`}>
+    <section className={`${GUTTER} relative pb-3 pt-4`} data-radio-header="">
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
@@ -1046,6 +1046,7 @@ function RadioHeader({
             }}
             disabled={!canShuffle}
             aria-label="Play a random station"
+            data-sketch-secondary-action=""
             title="Play a random station"
             whileHover={reduceMotion || !canShuffle ? undefined : { scale: 1.06, y: -1 }}
             whileTap={reduceMotion || !canShuffle ? undefined : { scale: 0.94 }}

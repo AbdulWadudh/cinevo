@@ -8,7 +8,7 @@ import {
   signInWithGoogle,
   type AuthState,
 } from "@/app/actions/auth";
-import { site } from "@/config";
+import ExperienceBrand from "@/components/theme/ExperienceBrand";
 
 const initialState: AuthState = {};
 
@@ -23,10 +23,10 @@ export default function AuthForm({ redirect = "/" }: { redirect?: string }) {
   const pending = isSignIn ? signingIn : signingUp;
 
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-md" data-sketch-auth>
       {/* Brand */}
       <div className="text-center mb-8">
-        <span className="font-display text-3xl font-extrabold text-accent tracking-wider uppercase">{site.name}</span>
+        <ExperienceBrand className="mx-auto" />
         <p className="text-sm text-fg-secondary mt-2">
           {isSignIn ? "Welcome back — sign in to continue" : "Create an account to start streaming"}
         </p>

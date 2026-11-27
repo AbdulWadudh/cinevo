@@ -28,7 +28,7 @@ export function getDetailLayout(id: string | null | undefined): (typeof DETAIL_L
 ### `src/lib/theme/experiences.ts`, `presets.ts`, `site.ts`
 
 ```ts
-export const EXPERIENCE_IDS: readonly ["cinevo", "netflix", "disney-hotstar", "apple-tv"];
+export const EXPERIENCE_IDS: readonly ["cinevo", "netflix", "disney-hotstar", "apple-tv", "cinevo-sketch"];
 export type ExperienceId = (typeof EXPERIENCE_IDS)[number];
 export const DEFAULT_EXPERIENCE_ID: ExperienceId;
 export function isExperienceId(value: unknown): value is ExperienceId;

@@ -78,6 +78,7 @@ export default function PreviewPanel({
 	return (
 		<motion.div
 			ref={panelRef}
+			data-title-preview=""
 			onPointerEnter={onPointerEnter}
 			onPointerMove={onPointerMove}
 			onPointerLeave={onPointerLeave}

@@ -83,7 +83,7 @@ export default function PreferencePanel({
     `flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${active ? "bg-accent-strong text-white" : "text-fg-secondary hover:text-fg"}`;
 
   return (
-    <div className="bg-surface/40 border border-white/[0.08] rounded-2xl p-5 sm:p-6 mb-8 text-left">
+    <div className="bg-surface/40 border border-white/[0.08] rounded-2xl p-5 sm:p-6 mb-8 text-left" data-sketch-preferences="">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Type — both on by default, each toggleable */}
         <div>
@@ -127,6 +127,8 @@ export default function PreferencePanel({
                 <button
                   key={g.name}
                   onClick={() => toggleGenre(g.name)}
+                  aria-pressed={active}
+                  data-sketch-tag=""
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${active ? "bg-accent-strong border-accent text-white" : "bg-surface border-border text-fg-secondary hover:border-fg-secondary/50 hover:text-fg"}`}
                 >
                   {g.name}

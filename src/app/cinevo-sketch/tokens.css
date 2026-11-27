@@ -1,0 +1,54 @@
+@font-face { font-family: "Caveat"; font-style: normal; font-display: swap; font-weight: 600; src: url("/fonts/cinevo-sketch/caveat-600.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-style: normal; font-display: swap; font-weight: 700; src: url("/fonts/cinevo-sketch/caveat-700.woff2") format("woff2"); }
+@font-face { font-family: "Shantell Sans"; font-style: normal; font-display: swap; font-weight: 300 800; src: url("/fonts/cinevo-sketch/shantell-sans-variable.woff2") format("woff2"); }
+
+html[data-experience="cinevo-sketch"] {
+  color-scheme: light;
+  --cs-paper: var(--canvas);
+  --cs-paper-2: var(--card);
+  --cs-paper-soft: color-mix(in srgb, var(--card) 66%, transparent);
+  --cs-paper-glass: color-mix(in srgb, var(--canvas) 92%, transparent);
+  --cs-ink: var(--text-primary);
+  --cs-ink-soft: color-mix(in srgb, var(--text-primary) 28%, transparent);
+  --cs-ink-strong: color-mix(in srgb, var(--text-primary) 90%, transparent);
+  --cs-pencil: var(--text-secondary);
+  --cs-red: var(--primary);
+  --cs-red-ink: color-mix(in srgb, var(--primary) 84%, black);
+  --cs-blue: var(--cs-red-ink);
+  --cs-yellow: var(--warning);
+  --cs-green: color-mix(in srgb, var(--success) 58%, white);
+  --cs-pink: color-mix(in srgb, var(--danger) 32%, white);
+  --cs-purple: #9b7bd4;
+  --cs-note-blue: color-mix(in srgb, var(--secondary) 18%, white);
+  --cs-note-green: color-mix(in srgb, var(--success) 24%, white);
+  --cs-note-purple: #d9c7f5;
+  --cs-note-orange: #f6cfa5;
+  --cs-note-teal: #bfe3dc;
+  --cs-note-pink: #f3c9d7;
+  --cs-note-yellow: color-mix(in srgb, var(--warning) 68%, white);
+  --cs-note-yellow-soft: color-mix(in srgb, var(--warning) 45%, white);
+  --cs-tape: color-mix(in srgb, var(--warning) 58%, transparent);
+  --cs-grid: color-mix(in srgb, var(--secondary) 9%, transparent);
+  --cs-grid-strong: color-mix(in srgb, var(--secondary) 16%, transparent);
+  --cs-screen: color-mix(in srgb, var(--text-primary) 92%, black);
+  --cs-screen-fade: color-mix(in srgb, var(--text-primary) 78%, transparent);
+  --cs-desk: color-mix(in srgb, var(--warning) 38%, var(--canvas));
+  --cs-desk-dark: color-mix(in srgb, var(--warning) 52%, var(--canvas));
+  --cs-phone-screen: color-mix(in srgb, var(--secondary) 16%, white);
+  --cs-radius-xs: calc(var(--radius, 0.5rem) * 0.5);
+  --cs-radius-sm: calc(var(--radius, 0.5rem) * 0.8);
+  --cs-radius: var(--radius, 0.5rem);
+  --cs-radius-lg: calc(var(--radius, 0.5rem) * 1.4);
+  --cs-wob: calc(var(--radius, 0.5rem) * 2.2) calc(var(--radius, 0.5rem) * 0.3) calc(var(--radius, 0.5rem) * 1.8) calc(var(--radius, 0.5rem) * 0.45) / calc(var(--radius, 0.5rem) * 0.3) calc(var(--radius, 0.5rem) * 1.8) calc(var(--radius, 0.5rem) * 0.45) calc(var(--radius, 0.5rem) * 2.2);
+  --cs-shadow-sm: var(--elevation-sm, 2px 2px 0 var(--cs-ink));
+  --cs-shadow: var(--elevation, 3px 4px 0 var(--cs-ink));
+  --cs-shadow-lg: var(--elevation-lg, 5px 6px 0 var(--cs-ink));
+  --cs-shadow-xl: var(--elevation-xl, 8px 9px 0 var(--cs-ink));
+  --xp-fast: 150ms;
+  --xp-base: 280ms;
+  --xp-slow: 520ms;
+  --xp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cs-fast: var(--xp-fast);
+  --cs-base: var(--xp-base);
+  --cs-ease: var(--xp-ease);
+}
