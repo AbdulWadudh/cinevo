@@ -18,13 +18,14 @@ export function ThemeStyle<T extends BaseTokens>({
 }: {
   themeState: SsrThemeState<T>;
 }) {
-  const css = `:root:root,html.dark:root{${tokensToCssString(themeState.activeTokens)}}`;
+  const css = `:root:root,html.dark:root,html[data-mode="light"]:root{${tokensToCssString(themeState.activeTokens)}}`;
 
   const payload = JSON.stringify(tokensToCssVars(themeState.activeTokens))
     .replace(/</g, "\\u003c")
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
-  const script = `(function(){var t=${payload};var s=document.documentElement.style;for(var k in t){s.setProperty(k,t[k])}})();`;
+  const mode = JSON.stringify(themeState.mode);
+  const script = `(function(){var t=${payload};var s=document.documentElement.style;for(var k in t){s.setProperty(k,t[k])}var m=${mode};var r=document.documentElement;r.dataset.mode=m;r.style.colorScheme=m;r.classList.toggle("dark",m==="dark")})();`;
 
   // next/font already bundles the shipped faces; a themed family is fetched
   // here instead of after hydration so text never swaps mid-paint.

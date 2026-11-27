@@ -24,7 +24,7 @@ html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row]:hove
 html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row]:has(.now-playing-glow) { background: transparent !important; border-color: transparent !important; }
 html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] .aspect-video { border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
 html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] a[aria-label^="Play episode"] { width: 44px; height: 44px; color: var(--cs-ink); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); box-shadow: var(--cs-shadow-sm); }
-html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] a[aria-label^="Play episode"]:hover { color: var(--cs-paper); background: var(--cs-red-ink); border-color: var(--cs-red-ink); transform: rotate(-4deg) scale(1.04); }
+html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] a[aria-label^="Play episode"]:hover { color: var(--cs-on-dark); background: var(--cs-red-ink); border-color: var(--cs-red-ink); transform: rotate(-4deg) scale(1.04); }
 html[data-experience="cinevo-sketch"] [data-season-list] .bg-gold\/15 { color: var(--cs-ink); background: var(--cs-note-yellow); border-color: var(--cs-ink); }
 html[data-experience="cinevo-sketch"] [data-season-list] .bg-success\/15 { color: var(--cs-ink); background: var(--cs-note-green); border-color: var(--cs-ink); }
 html[data-experience="cinevo-sketch"] [data-season-list] .bg-white\/\[0\.05\] { color: var(--cs-pencil); background: var(--cs-paper); border-color: var(--cs-ink-soft); }
@@ -43,5 +43,5 @@ html[data-experience="cinevo-sketch"] [data-season-overview] p { font-family: va
 html[data-experience="cinevo-sketch"] [data-season-overview] .text-accent { color: var(--cs-red-ink); }
 html[data-experience="cinevo-sketch"] [data-season-overview] button { color: var(--cs-ink); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
 html[data-experience="cinevo-sketch"] [data-season-overview] button .text-white { color: inherit !important; }
-html[data-experience="cinevo-sketch"] [data-season-overview] button:hover { color: var(--cs-paper); background: var(--cs-red-ink); border-color: var(--cs-red-ink); box-shadow: var(--cs-shadow); transform: translateY(-2px) rotate(-2deg); }
+html[data-experience="cinevo-sketch"] [data-season-overview] button:hover { color: var(--cs-on-dark); background: var(--cs-red-ink); border-color: var(--cs-red-ink); box-shadow: var(--cs-shadow); transform: translateY(-2px) rotate(-2deg); }
 html[data-experience="cinevo-sketch"] [data-season-overview] button:active { transform: translateY(1px) scale(0.96); }

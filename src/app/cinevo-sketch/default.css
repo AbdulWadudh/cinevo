@@ -7,15 +7,15 @@ html[data-experience="cinevo-sketch"] [data-xp-hero-copy] {
   left: 32px;
   max-width: 620px;
   padding: 0;
-  color: var(--cs-paper);
+  color: var(--cs-on-dark);
   background: transparent;
   border: 0;
   box-shadow: none;
 }
 html[data-experience="cinevo-sketch"] [data-xp-hero-badge] { color: var(--cs-ink); background: var(--cs-note-yellow); border: 1.5px solid var(--cs-ink); animation: none; }
-html[data-experience="cinevo-sketch"] [data-xp-hero-title] { color: var(--cs-paper); font: 700 clamp(2.8rem, 4.8vw, 4.8rem)/0.94 var(--font-heading), cursive; letter-spacing: -0.04em; text-shadow: 0 3px 18px rgba(0, 0, 0, 0.82); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-title] { color: var(--cs-on-dark); font: 700 clamp(2.8rem, 4.8vw, 4.8rem)/0.94 var(--font-heading), cursive; letter-spacing: -0.04em; text-shadow: 0 3px 18px rgba(0, 0, 0, 0.82); }
 html[data-experience="cinevo-sketch"] [data-xp-hero-meta],
-html[data-experience="cinevo-sketch"] [data-xp-hero-copy] > p { color: var(--cs-paper); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+html[data-experience="cinevo-sketch"] [data-xp-hero-copy] > p { color: var(--cs-on-dark); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
 html[data-experience="cinevo-sketch"] [data-xp-hero-copy] > p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 html[data-experience="cinevo-sketch"] [data-xp-hero-primary] { color: var(--cs-ink); background: var(--cs-note-yellow); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow); }
 html[data-experience="cinevo-sketch"] [data-xp-hero-primary]:hover { color: var(--cs-ink); background: var(--cs-note-yellow-soft); box-shadow: var(--cs-shadow-lg); }
@@ -31,7 +31,7 @@ html[data-experience="cinevo-sketch"] .text-accent { color: var(--cs-red-ink); }
 html[data-experience="cinevo-sketch"] [data-sketch-chips] { padding-block: 10px; margin-bottom: 32px; }
 html[data-experience="cinevo-sketch"] [data-sketch-chips] button { min-height: 44px; color: var(--cs-pencil); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
 html[data-experience="cinevo-sketch"] [data-sketch-chips] button:hover { color: var(--cs-ink); background: var(--cs-note-yellow-soft); border-color: var(--cs-ink); transform: translateY(-2px) rotate(-1deg); }
-html[data-experience="cinevo-sketch"] [data-sketch-chips] .bg-accent-strong { color: var(--cs-paper); background: var(--cs-red-ink); border-color: var(--cs-ink); }
+html[data-experience="cinevo-sketch"] [data-sketch-chips] .bg-accent-strong { color: var(--cs-on-dark); background: var(--cs-red-ink); border-color: var(--cs-ink); }
 html[data-experience="cinevo-sketch"] [data-sketch-hubs] .grid > a > div { background: var(--cs-paper-2) !important; background-image: none !important; border: 2px solid var(--cs-ink); border-radius: var(--cs-wob); box-shadow: var(--cs-shadow); backdrop-filter: none; }
 html[data-experience="cinevo-sketch"] [data-sketch-hubs] .grid > a:hover > div { border-color: var(--cs-ink) !important; box-shadow: var(--cs-shadow-lg) !important; rotate: -0.8deg; }
 html[data-experience="cinevo-sketch"] [data-sketch-hubs] .text-white { color: var(--cs-ink); }

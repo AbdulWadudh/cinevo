@@ -63,6 +63,19 @@
   --accent-rgb: 229, 62, 79;
 }
 
+html[data-mode="light"] { color-scheme: light; }
+html[data-mode="dark"] { color-scheme: dark; }
+/* Experience shells that ship a hardcoded dark canvas follow the mode toggle. */
+html[data-mode="light"] [data-shell] {
+  background-color: var(--color-bg) !important;
+  background-image: none !important;
+}
+/* Section titles and carousel chrome sit on the shell, not on artwork. */
+html[data-mode="light"] [data-shell] :is(h2, h3) { color: var(--color-fg) !important; }
+html[data-mode="light"] [data-shell] button[aria-label^="Scroll "] { color: var(--color-fg) !important; }
+html[data-mode="light"] footer :is(a, p, span) { color: var(--color-fg-secondary) !important; }
+html[data-mode="light"] footer a:hover { color: var(--color-fg) !important; }
+
 html {
   scroll-behavior: smooth;
 }

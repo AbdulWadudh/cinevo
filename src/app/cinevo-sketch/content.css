@@ -53,7 +53,7 @@ html[data-experience="cinevo-sketch"] [data-xp-row] > .fixed .grid h3 { color: v
 .cs-pair-card:nth-child(3) { background: var(--cs-note-purple); transform: rotate(-0.4deg); }
 .cs-pair-card:nth-child(4) { background: var(--cs-note-green); transform: rotate(0.8deg); }
 .cs-pair-card:hover { color: var(--cs-ink); background: var(--cs-note-yellow-soft); box-shadow: var(--cs-shadow-lg); transform: translate(-1px, -4px) rotate(-0.8deg); text-decoration: none; }
-.cs-pair-number { display: grid; width: 34px; height: 34px; place-items: center; color: var(--cs-paper); background: var(--cs-red-ink); border: 2px solid var(--cs-ink); border-radius: 50% 45% 52% 40%; font: 700 1.4rem/1 var(--font-heading), cursive; transform: rotate(-6deg); }
+.cs-pair-number { display: grid; width: 34px; height: 34px; place-items: center; color: var(--cs-on-dark); background: var(--cs-red-ink); border: 2px solid var(--cs-ink); border-radius: 50% 45% 52% 40%; font: 700 1.4rem/1 var(--font-heading), cursive; transform: rotate(-6deg); }
 .cs-device-doodle { display: flex; height: 78px; align-items: center; justify-content: center; gap: 18px; margin: 6px 0 2px; }
 .cs-device-doodle i { position: relative; display: block; width: 58px; height: 40px; background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-xs); box-shadow: var(--cs-shadow-sm); transform: rotate(-2deg); }
 .cs-device-doodle i::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: -7px; height: 4px; background: var(--cs-ink); }

@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, Film, Globe2, Layers, Loader2, Palette, RotateCcw, Sparkles, Type, Upload, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   clearSiteTheme,
@@ -12,24 +12,25 @@ import {
 } from "@/app/actions/site-theme";
 import CardEffectPicker from "@/components/theme/CardEffectPicker";
 import DetailLayoutPicker from "@/components/theme/DetailLayoutPicker";
-import HeroEffectPicker from "@/components/theme/HeroEffectPicker";
-import FontsourceBrowser from "@/components/theme/FontsourceBrowser";
 import { ExperienceGrid } from "@/components/theme/ExperienceSwitcher";
+import ThemeSwitch from "@/components/theme/ThemeSwitch";
+import FontsourceBrowser from "@/components/theme/FontsourceBrowser";
+import HeroEffectPicker from "@/components/theme/HeroEffectPicker";
 import { accentDelta } from "@/lib/theme/accent";
 import { getCardEffect, getHeroEffect } from "@/lib/theme/card-effects";
 import { getDetailLayout } from "@/lib/theme/detail-layouts";
 import { getExperience } from "@/lib/theme/experiences";
 import {
+  type CinevoTokens,
   ELEVATION_PRESETS,
   RADIUS_OPTIONS,
-  type CinevoTokens,
 } from "@/lib/theme/presets";
 import {
   FONT_OPTIONS,
+  type FontsourceEntry,
   fontFamilyOf,
   fontsourceStack,
   loadFont,
-  type FontsourceEntry,
 } from "@/lib/theme/studio/fonts";
 import { useTheme } from "@/lib/theme/studio/provider";
 
@@ -88,6 +89,7 @@ export default function ThemeStudio() {
     theme,
     themes,
     tokens,
+    mode,
     experience,
     detailLayout,
     cardEffect,
@@ -99,6 +101,7 @@ export default function ThemeStudio() {
     isStudioOpen,
     closeStudio,
     setTheme,
+    setMode,
     setCustomTokens,
     clearCustomTokens,
     resetTheme,
@@ -354,24 +357,18 @@ export default function ThemeStudio() {
                 </div>
               </div>
               <div className="flex flex-none items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={resetTheme}
-                  disabled={!hasCustomizations}
-                  title="Reset every override"
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border px-2.5 text-[11px] font-bold text-fg-secondary transition-colors enabled:cursor-pointer enabled:hover:border-accent/50 enabled:hover:text-fg disabled:opacity-40"
-                >
-                  <RotateCcw className="size-3.5" />
-                  Reset
-                </button>
+                <ThemeSwitch
+                  checked={mode === "dark"}
+                  onChange={(checked) => setMode(checked ? "dark" : "light")}
+                />
                 <button
                   ref={closeRef}
                   type="button"
                   onClick={closeStudio}
                   aria-label="Close theme studio"
-                  className="grid size-11 cursor-pointer place-items-center rounded-lg border border-transparent text-fg-secondary transition-colors hover:border-border hover:bg-surface hover:text-fg"
+                  className="grid size-9 cursor-pointer place-items-center rounded-lg border border-transparent text-fg-secondary transition-colors hover:border-border hover:bg-surface hover:text-fg"
                 >
-                  <X className="size-5" />
+                  <X className="size-3.5" />
                 </button>
               </div>
             </header>
@@ -380,11 +377,23 @@ export default function ThemeStudio() {
               <div className="flex flex-col gap-6 pb-10">
                 <Section icon={<Sparkles className="size-3.5" />} title="Experience" delay={0.02}>
                   <ExperienceGrid compact scope="studio" />
-                  <p className="text-[11px] leading-relaxed text-muted">
-                    <strong className="text-fg-secondary">{activeExperience.name}</strong> is active.
-                    Switching loads its shipped palette and chrome; the controls below then layer on
-                    top.
-                  </p>
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-[11px] leading-relaxed text-muted">
+                      <strong className="text-fg-secondary">{activeExperience.name}</strong> is active.
+                      Switching loads its shipped palette and chrome; the controls below then layer on
+                      top.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={resetTheme}
+                      disabled={!hasCustomizations}
+                      title="Reset every override"
+                      className="inline-flex min-h-11 flex-none items-center gap-1.5 rounded-lg border border-border px-2.5 text-[10px] font-bold text-fg-secondary transition-colors enabled:cursor-pointer enabled:hover:border-accent/50 enabled:hover:text-fg disabled:opacity-40"
+                    >
+                      <RotateCcw className="size-3" />
+                      Reset
+                    </button>
+                  </div>
                 </Section>
 
                 <Section icon={<Film className="size-3.5" />} title="Details page" delay={0.04}>

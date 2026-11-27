@@ -12,7 +12,7 @@ html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] a:hover > [data-h
 html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] a > div.pt-2 { display: none; }
 html[data-experience="cinevo-sketch"] [data-sketch-genre-section] button { min-height: 44px; color: var(--cs-ink); background: var(--cs-paper-2); border: 2px solid var(--cs-ink); border-radius: var(--cs-radius-sm); box-shadow: var(--cs-shadow-sm); }
 html[data-experience="cinevo-sketch"] [data-sketch-genre-section] button svg { color: inherit !important; }
-html[data-experience="cinevo-sketch"] [data-sketch-genre-section] button:hover { color: var(--cs-paper); background: var(--cs-red-ink); border-color: var(--cs-red-ink); box-shadow: var(--cs-shadow); transform: translateY(-2px) rotate(-1deg); }
+html[data-experience="cinevo-sketch"] [data-sketch-genre-section] button:hover { color: var(--cs-on-dark); background: var(--cs-red-ink); border-color: var(--cs-red-ink); box-shadow: var(--cs-shadow); transform: translateY(-2px) rotate(-1deg); }
 html[data-experience="cinevo-sketch"] [data-sketch-genre-section] button:active { transform: translate(2px, 2px) scale(0.98); box-shadow: var(--cs-shadow-sm); }
 @media (min-width: 640px) {
   html[data-experience="cinevo-sketch"] [data-sketch-genre-grid] { grid-template-columns: repeat(3, minmax(0, 1fr)); }

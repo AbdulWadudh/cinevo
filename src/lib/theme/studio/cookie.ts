@@ -4,7 +4,7 @@
  */
 
 import { resolveActiveTokens } from "./tokens";
-import type { BaseTokens, CompactCookiePayload, ThemeDefinition } from "./types";
+import type { BaseTokens, CompactCookiePayload, ThemeDefinition, ThemeMode } from "./types";
 
 export const THEME_COOKIE = "k79_theme_state";
 
@@ -13,6 +13,7 @@ export interface SsrThemeState<T extends BaseTokens = BaseTokens> {
   delta?: Partial<T>;
   activeTokens: T;
   experience: string;
+  mode: ThemeMode;
 }
 
 export function parseThemeCookie<T extends BaseTokens = BaseTokens>(
@@ -26,6 +27,7 @@ export function parseThemeCookie<T extends BaseTokens = BaseTokens>(
     if (!parsed || typeof parsed !== "object") return { id: fallbackThemeId };
     return {
       id: typeof parsed.id === "string" && parsed.id ? parsed.id : fallbackThemeId,
+      m: parsed.m === "light" || parsed.m === "dark" ? parsed.m : undefined,
       d: parsed.d && typeof parsed.d === "object" ? parsed.d : undefined,
       def: typeof parsed.def === "string" ? parsed.def : undefined,
       x: typeof parsed.x === "string" ? parsed.x : undefined,
@@ -76,12 +78,19 @@ export function getSsrThemeState<T extends BaseTokens>(
     trusted && cookiePayload.x && validExperienceIds.includes(cookiePayload.x)
       ? cookiePayload.x
       : fallbackExperienceId;
+  const mode: ThemeMode =
+    trusted && (cookiePayload.m === "light" || cookiePayload.m === "dark")
+      ? cookiePayload.m
+      : experience === "cinevo-sketch"
+        ? "light"
+        : "dark";
 
   return {
     themeId: theme.id,
     delta,
-    activeTokens: resolveActiveTokens(theme, delta),
+    activeTokens: resolveActiveTokens(theme, delta, mode),
     experience,
+    mode,
   };
 }
 

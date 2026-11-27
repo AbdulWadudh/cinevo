@@ -40,6 +40,7 @@ html[data-experience="cinevo-sketch"] {
   --cs-radius: var(--radius, 0.5rem);
   --cs-radius-lg: calc(var(--radius, 0.5rem) * 1.4);
   --cs-wob: calc(var(--radius, 0.5rem) * 2.2) calc(var(--radius, 0.5rem) * 0.3) calc(var(--radius, 0.5rem) * 1.8) calc(var(--radius, 0.5rem) * 0.45) / calc(var(--radius, 0.5rem) * 0.3) calc(var(--radius, 0.5rem) * 1.8) calc(var(--radius, 0.5rem) * 0.45) calc(var(--radius, 0.5rem) * 2.2);
+  --cs-on-dark: #fffdf8;
   --cs-shadow-sm: var(--elevation-sm, 2px 2px 0 var(--cs-ink));
   --cs-shadow: var(--elevation, 3px 4px 0 var(--cs-ink));
   --cs-shadow-lg: var(--elevation-lg, 5px 6px 0 var(--cs-ink));
@@ -51,4 +52,19 @@ html[data-experience="cinevo-sketch"] {
   --cs-fast: var(--xp-fast);
   --cs-base: var(--xp-base);
   --cs-ease: var(--xp-ease);
+}
+
+/* Dark Sketch keeps the note shapes but darkens the paper colours so the
+   light ink and existing text tokens stay readable. */
+html[data-experience="cinevo-sketch"][data-mode="dark"] {
+  --cs-note-blue: color-mix(in srgb, var(--secondary) 24%, #1b1712);
+  --cs-note-green: color-mix(in srgb, var(--success) 24%, #1b1712);
+  --cs-note-purple: #3f3355;
+  --cs-note-orange: #4d3a24;
+  --cs-note-teal: #29423d;
+  --cs-note-pink: #4d303b;
+  --cs-note-yellow: color-mix(in srgb, var(--warning) 32%, #1b1712);
+  --cs-note-yellow-soft: color-mix(in srgb, var(--warning) 22%, #1b1712);
+  --cs-yellow: color-mix(in srgb, var(--warning) 70%, #1b1712);
+  --cs-tape: color-mix(in srgb, var(--warning) 28%, transparent);
 }

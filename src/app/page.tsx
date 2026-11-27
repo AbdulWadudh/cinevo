@@ -158,6 +158,7 @@ export default async function Home({ searchParams }: HomeProps) {
 
 		return (
 			<div
+				data-shell=""
 				className={`flex-1 w-full pb-12 overflow-x-hidden ${bgGradientClass}`}
 				data-sketch-browse={experience === "cinevo-sketch" ? "" : undefined}
 			>
@@ -279,7 +280,7 @@ export default async function Home({ searchParams }: HomeProps) {
 	// and Netflix's footer instead of Cinevo's discovery widgets.
 	if (experience === "netflix") {
 		return (
-			<div className="flex-1 w-full overflow-x-hidden bg-[#141414] pb-0">
+			<div data-shell="" className="flex-1 w-full overflow-x-hidden bg-[#141414] pb-0">
 				<Nav />
 				<Billboard
 					variant="netflix"
@@ -336,7 +337,7 @@ export default async function Home({ searchParams }: HomeProps) {
 	// ── Disney+ Hotstar shell ──
 	if (experience === "disney-hotstar") {
 		return (
-			<div className="flex-1 w-full overflow-x-hidden bg-[#0f1014] pb-0">
+			<div data-shell="" className="flex-1 w-full overflow-x-hidden bg-[#0f1014] pb-0">
 				<Nav />
 				<Billboard
 					variant="disney"
@@ -388,7 +389,7 @@ export default async function Home({ searchParams }: HomeProps) {
 			.slice(0, 18);
 
 		return (
-			<div className="flex-1 w-full overflow-x-hidden bg-black pb-0">
+			<div data-shell="" className="flex-1 w-full overflow-x-hidden bg-black pb-0">
 				<Nav />
 				<Billboard
 					variant="apple"

@@ -35,7 +35,13 @@ import {
 import { THEME_COOKIE } from "./cookie";
 import { loadFont } from "./fonts";
 import { resolveActiveTokens, tokensToCssVars } from "./tokens";
-import type { BaseTokens, CompactCookiePayload, ThemeContextValue, ThemeDefinition } from "./types";
+import type {
+  BaseTokens,
+  CompactCookiePayload,
+  ThemeContextValue,
+  ThemeDefinition,
+  ThemeMode,
+} from "./types";
 
 const ThemeContext = createContext<ThemeContextValue<BaseTokens> | null>(null);
 
@@ -49,7 +55,7 @@ function writeCookie(payload: CompactCookiePayload): void {
   document.cookie = cookie;
 }
 
-function applyTokens(tokens: BaseTokens, experience: string): void {
+function applyTokens(tokens: BaseTokens, experience: string, mode: ThemeMode): void {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
 
@@ -58,6 +64,9 @@ function applyTokens(tokens: BaseTokens, experience: string): void {
   }
 
   root.dataset.experience = experience;
+  root.dataset.mode = mode;
+  root.style.colorScheme = mode;
+  root.classList.toggle("dark", mode === "dark");
 }
 
 export function ThemeProvider<T extends BaseTokens>({
@@ -78,9 +87,14 @@ export function ThemeProvider<T extends BaseTokens>({
     heroEffect?: string;
     decayRing?: number;
     cardDistance?: number;
+    mode?: string;
   };
 }) {
   const [themeId, setThemeId] = useState(initialState.themeId);
+  const [mode, setModeState] = useState<ThemeMode>(
+    initialState.mode === "light" ? "light" : "dark",
+  );
+  const modeRef = useRef<ThemeMode>(initialState.mode === "light" ? "light" : "dark");
   const [delta, setDelta] = useState<Partial<T> | undefined>(initialState.delta);
   const [experience, setExperienceId] = useState(
     isExperienceId(initialState.experience) ? initialState.experience : "cinevo",
@@ -110,20 +124,21 @@ export function ThemeProvider<T extends BaseTokens>({
   );
 
   const tokens = useMemo(
-    () => resolveActiveTokens(activePreset, delta),
-    [activePreset, delta],
+    () => resolveActiveTokens(activePreset, delta, mode),
+    [activePreset, delta, mode],
   );
 
   // The head script already painted these exact tokens onto <html>, so only
   // later changes (studio previews, experience switches) need applying here.
   const paintedByHead = useRef(false);
   useEffect(() => {
-    if (paintedByHead.current) applyTokens(tokens, experience);
+    modeRef.current = mode;
+    if (paintedByHead.current) applyTokens(tokens, experience, mode);
     paintedByHead.current = true;
     // A saved font is re-fetched on load; bundled and platform faces are no-ops.
     loadFont(tokens.fontHeading);
     loadFont(tokens.fontBody);
-  }, [tokens, experience]);
+  }, [tokens, experience, mode]);
 
   const persist = useCallback(
     (
@@ -136,7 +151,7 @@ export function ThemeProvider<T extends BaseTokens>({
       nextRing: number,
       nextDistance: number,
     ) => {
-      const payload: CompactCookiePayload<T> = { id, def: defaultTheme };
+      const payload: CompactCookiePayload<T> = { id, def: defaultTheme, m: modeRef.current };
       if (nextDelta && Object.keys(nextDelta).length > 0) payload.d = nextDelta;
       if (nextExperience && nextExperience !== "cinevo") payload.x = nextExperience;
       if (isDetailLayoutId(nextLayout)) payload.l = nextLayout;
@@ -159,6 +174,16 @@ export function ThemeProvider<T extends BaseTokens>({
       persist(id, undefined, experience, detailLayout, cardEffect, heroEffect, decayRing, cardDistance);
     },
     [persist, experience, detailLayout, cardEffect, heroEffect, decayRing, cardDistance],
+  );
+
+  const setMode = useCallback(
+    (next: ThemeMode) => {
+      if (next === mode) return;
+      modeRef.current = next;
+      setModeState(next);
+      persist(themeId, delta, experience, detailLayout, cardEffect, heroEffect, decayRing, cardDistance);
+    },
+    [persist, mode, themeId, delta, experience, detailLayout, cardEffect, heroEffect, decayRing, cardDistance],
   );
 
   const setExperience = useCallback(
@@ -278,6 +303,7 @@ export function ThemeProvider<T extends BaseTokens>({
       theme: themeId,
       tokens,
       themes,
+      mode,
       experience,
       detailLayout,
       cardEffect,
@@ -290,6 +316,7 @@ export function ThemeProvider<T extends BaseTokens>({
       openStudio,
       closeStudio,
       setTheme,
+      setMode,
       setExperience,
       setDetailLayout,
       setCardEffect,
@@ -305,6 +332,7 @@ export function ThemeProvider<T extends BaseTokens>({
       themeId,
       tokens,
       themes,
+      mode,
       experience,
       detailLayout,
       cardEffect,
@@ -316,6 +344,7 @@ export function ThemeProvider<T extends BaseTokens>({
       openStudio,
       closeStudio,
       setTheme,
+      setMode,
       setExperience,
       setDetailLayout,
       setCardEffect,

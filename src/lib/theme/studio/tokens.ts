@@ -5,7 +5,7 @@
  */
 
 import { safeMergeTokens, sanitizeCssValue } from "./sanitize";
-import type { BaseTokens, ThemeDefinition } from "./types";
+import type { BaseTokens, ThemeDefinition, ThemeMode } from "./types";
 
 export function tokensToCssVars(
   tokens: Record<string, string | undefined>,
@@ -35,6 +35,11 @@ export function tokensToCssString(tokens: Record<string, string | undefined>): s
 export function resolveActiveTokens<T extends BaseTokens>(
   preset: ThemeDefinition<T>,
   delta?: Partial<T>,
+  mode: ThemeMode = "dark",
 ): T {
-  return delta ? safeMergeTokens({ ...preset.tokens }, delta) : { ...preset.tokens };
+  const base =
+    mode === "light"
+      ? (preset.lightTokens ?? preset.tokens)
+      : (preset.darkTokens ?? preset.tokens);
+  return delta ? safeMergeTokens({ ...base }, delta) : { ...base };
 }

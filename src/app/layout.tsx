@@ -82,7 +82,8 @@ export default async function RootLayout({
 			lang="en"
 			suppressHydrationWarning
 			data-experience={themeState.experience}
-			className={`${plusJakarta.variable} ${geistSans.variable} dark h-full antialiased`}
+			data-mode={themeState.mode}
+			className={`${plusJakarta.variable} ${geistSans.variable} ${themeState.mode === "dark" ? "dark" : ""} h-full antialiased`}
 		>
 			<head>
 				<ThemeStyle themeState={themeState} />
@@ -105,6 +106,7 @@ export default async function RootLayout({
 						heroEffect: themeState.heroEffect,
 						decayRing: themeState.decayRing,
 						cardDistance: themeState.cardDistance,
+						mode: themeState.mode,
 					}}
 				>
 					{/* Owns the audio element, so radio keeps playing across navigation. */}

@@ -11,7 +11,7 @@ html[data-experience="cinevo-sketch"] .cs-hero {
   padding: clamp(32px, 5vw, 64px) 24px clamp(72px, 9vw, 120px);
 }
 .cs-announcement { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-bottom: 26px; padding: 8px 12px; color: var(--cs-ink); background: var(--cs-note-yellow); border: 2px solid var(--cs-ink); box-shadow: var(--cs-shadow); transform: rotate(-1deg); }
-.cs-announcement b { flex: none; padding: 4px 7px; color: var(--cs-paper); background: var(--cs-red-ink); font-size: 10px; font-weight: 800; line-height: 1; text-transform: uppercase; transform: rotate(2deg); }
+.cs-announcement b { flex: none; padding: 4px 7px; color: var(--cs-on-dark); background: var(--cs-red-ink); font-size: 10px; font-weight: 800; line-height: 1; text-transform: uppercase; transform: rotate(2deg); }
 .cs-announcement span { overflow: hidden; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .cs-title { max-width: 8ch; margin: 0; color: var(--cs-ink); font: 700 clamp(4.2rem, 7.6vw, 7.4rem)/0.84 var(--font-heading), cursive; letter-spacing: -0.04em; }
 .cs-title em { position: relative; display: inline-block; font-style: normal; white-space: nowrap; }
@@ -66,7 +66,7 @@ html[data-experience="cinevo-sketch"] .cs-hero {
 .cs-screen { position: absolute; inset: 22px 0 0; overflow: hidden; background: var(--cs-screen); }
 .cs-screen img { width: 100%; height: 100%; object-fit: cover; }
 .cs-screen::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, var(--cs-screen-fade)); }
-.cs-screen-copy { position: absolute; z-index: 2; left: 8%; right: 8%; bottom: 8%; color: var(--cs-paper); }
+.cs-screen-copy { position: absolute; z-index: 2; left: 8%; right: 8%; bottom: 8%; color: var(--cs-on-dark); }
 .cs-screen-copy b { display: block; overflow: hidden; font: 700 clamp(14px, 3cqw, 28px)/1 var(--font-heading), cursive; text-overflow: ellipsis; white-space: nowrap; }
 .cs-screen-copy span { display: block; margin-top: 4px; font-size: clamp(6px, 1.3cqw, 10px); opacity: 0.78; }
 .cs-phone { position: absolute; z-index: 5; right: 22%; bottom: 8%; width: 13%; aspect-ratio: 0.5; padding: 5px; background: var(--cs-screen); border: 3px solid var(--cs-ink); border-radius: var(--cs-radius-lg); box-shadow: var(--cs-shadow); transform: rotate(6deg); animation: cs-ring 6s ease-in-out 1.2s infinite; }

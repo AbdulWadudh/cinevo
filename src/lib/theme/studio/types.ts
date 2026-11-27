@@ -11,6 +11,8 @@
 
 import type { CardEffectId, HeroEffectId } from "../card-effects";
 
+export type ThemeMode = "dark" | "light";
+
 export interface BaseTokens {
   canvas: string;
   surface: string;
@@ -39,10 +41,14 @@ export interface ThemeDefinition<T extends BaseTokens = BaseTokens> {
   name: string;
   description?: string;
   tokens: T;
+  lightTokens?: T;
+  darkTokens?: T;
 }
 
 export interface CompactCookiePayload<T extends BaseTokens = BaseTokens> {
   id: string;
+  /** Colour mode; absent means dark. */
+  m?: ThemeMode;
   d?: Partial<T>;
   def?: string;
   /** Experience chrome id ("cinevo", "netflix", "disney-hotstar", "apple-tv"). */
@@ -62,6 +68,8 @@ export interface ThemeContextValue<T extends BaseTokens = BaseTokens> {
   theme: string;
   tokens: T;
   themes: ThemeDefinition<T>[];
+  /** Resolved light/dark colour mode. */
+  mode: ThemeMode;
   /** Active structural experience. Studio edits layer on top of its tokens. */
   experience: string;
   /** Active details page layout. */
@@ -80,6 +88,7 @@ export interface ThemeContextValue<T extends BaseTokens = BaseTokens> {
   openStudio: () => void;
   closeStudio: () => void;
   setTheme: (themeId: string) => void;
+  setMode: (mode: ThemeMode) => void;
   /** Loads an experience's palette and chrome, clearing studio overrides. */
   setExperience: (experienceId: string) => void;
   setDetailLayout: (layoutId: string) => void;

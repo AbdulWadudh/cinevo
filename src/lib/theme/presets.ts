@@ -223,11 +223,10 @@ function buildPreset(seed: PresetSeed): ThemeDefinition<CinevoTokens> {
 }
 
 /**
- * Every preset ships dark-only on purpose: overlays, gradients and scrims across
- * the app are authored against a dark canvas, so a light variant would need a
- * full visual pass rather than a token swap. The studio's upstream library
- * contributes its dark token set for each preset; its `lightTokens` half is
- * deliberately skipped.
+ * Presets are authored dark-first; a light neutral set is derived below so the
+ * mode toggle has a coherent surface/text/border base for every palette. Accent
+ * colours stay with the preset, so an experience keeps its identity in both
+ * modes. Sketch is authored light-first and gets the inverse dark variant.
  */
 export const themePresets: ThemeDefinition<CinevoTokens>[] = [
   {
@@ -788,3 +787,35 @@ export const themePresets: ThemeDefinition<CinevoTokens>[] = [
     },
   },
 ];
+
+const LIGHT_NEUTRALS: Partial<CinevoTokens> = {
+  canvas: "#f6f7fb",
+  surface: "#ffffff",
+  card: "#f1f2f7",
+  border: "#d5d8e2",
+  bgElevated: "#ffffff",
+  surfaceHover: "#e9ebf2",
+  textPrimary: "#14141c",
+  textSecondary: "#3f4050",
+  textMuted: "#63657a",
+};
+
+const DARK_SKETCH: Partial<CinevoTokens> = {
+  canvas: "#1b1712",
+  surface: "#241f18",
+  card: "#2c261d",
+  border: "#5a5247",
+  bgElevated: "#241f18",
+  surfaceHover: "#3a3226",
+  textPrimary: "#fcfaf5",
+  textSecondary: "#d8d0c0",
+  textMuted: "#b8ae9c",
+};
+
+for (const preset of themePresets) {
+  if (preset.id === "cinevo-sketch") {
+    preset.darkTokens = { ...preset.tokens, ...DARK_SKETCH };
+  } else {
+    preset.lightTokens = { ...preset.tokens, ...LIGHT_NEUTRALS };
+  }
+}
