@@ -79,7 +79,7 @@ the vocabulary, the IDs and the cells, so a malformed row fails before it wastes
 ## Active
 
 <!-- ACTIVE:START -->
-_Nothing in flight._
+- `TASK-11.1` [DONE] QUICK — [2026-11-27-TASK-11.1-fix-sketch-static-text.md](active/2026-11-27-TASK-11.1-fix-sketch-static-text.md)
 <!-- ACTIVE:END -->
 
 ## History
