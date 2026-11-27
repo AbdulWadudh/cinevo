@@ -18,6 +18,7 @@ html[data-experience="cinevo-sketch"] [data-season-list] .season-card-clickable 
 html[data-experience="cinevo-sketch"] [data-season-list] .episodes-expand { background: var(--cs-paper); border-top: 2px dashed var(--cs-ink-soft); }
 html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] { position: relative; margin-bottom: 10px; margin-inline: 0 !important; padding: 12px !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transition: background var(--cs-fast) var(--cs-ease), color var(--cs-fast) var(--cs-ease); }
 html[data-experience="cinevo-sketch"] [data-season-list] .now-playing-glow { animation: none !important; box-shadow: var(--cs-shadow-sm) !important; }
+html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row] .bg-black\/70 { color: var(--cs-paper-2) !important; }
 html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row]::after { display: none !important; }
 html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row]:hover { background: transparent !important; box-shadow: none !important; transform: none !important; }
 html[data-experience="cinevo-sketch"] [data-season-list] [data-episode-row]:has(.now-playing-glow) { background: transparent !important; border-color: transparent !important; }

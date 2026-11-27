@@ -659,22 +659,6 @@ export default function SeasonList({
 																		<div className="absolute bottom-1.5 left-1.5 bg-black/70 backdrop-blur-md text-white text-[8px] font-extrabold px-1.5 py-0.5 rounded border border-white/10">
 																			{ep.episode_number}
 																		</div>
-																		{/* Watched check */}
-																		{watched.has(
-																			`${s.season_number}:${ep.episode_number}`,
-																		) && (
-																			<div className="absolute bottom-1.5 right-1.5 w-5 h-5 rounded-full bg-success flex items-center justify-center shadow-md badge-pop">
-																				<Check className="w-3 h-3 text-white stroke-[3]" />
-																			</div>
-																		)}
-																		{/* Now Playing */}
-																		{isCurrentPlaying && (
-																			<div className="absolute top-1.5 left-1.5 badge-pop">
-																				<span className="bg-accent-strong text-white text-[7px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider animate-pulse">
-																					▶ Now Playing
-																				</span>
-																			</div>
-																		)}
 																	</Link>
 
 																	{/* Info */}
@@ -702,6 +686,24 @@ export default function SeasonList({
 																			{ep.runtime && (
 																				<span className="text-[9px] font-bold text-muted bg-white/[0.05] border border-white/[0.08] px-1.5 py-0.5 rounded">
 																					{ep.runtime}m
+																				</span>
+																			)}
+																			{watched.has(
+																				`${s.season_number}:${ep.episode_number}`,
+																			) && (
+																				<span
+																					data-watched=""
+																					className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-success/40 bg-success/10 px-1.5 py-0.5 text-[9px] font-extrabold tracking-wider text-success"
+																				>
+																					✓ Watched
+																				</span>
+																			)}
+																			{isCurrentPlaying && (
+																				<span
+																					data-now-playing=""
+																					className="inline-flex items-center gap-1 whitespace-nowrap rounded border border-accent/40 bg-accent/10 px-1.5 py-0.5 text-[9px] font-extrabold tracking-wider text-accent"
+																				>
+																					▶ Now Playing
 																				</span>
 																			)}
 																		</div>
