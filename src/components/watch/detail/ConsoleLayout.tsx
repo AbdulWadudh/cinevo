@@ -1,15 +1,15 @@
-import Link from "next/link";
 import { Star } from "lucide-react";
+import Link from "next/link";
 import IframePlayer from "@/components/player/IframePlayer";
+import CountUp from "@/components/reactbits/CountUp";
+import GlareHover from "@/components/reactbits/GlareHover";
 import CastSection from "@/components/watch/CastSection";
 import CollectionRow from "@/components/watch/CollectionRow";
 import SeasonList from "@/components/watch/SeasonList";
-import GlareHover from "@/components/reactbits/GlareHover";
-import CountUp from "@/components/reactbits/CountUp";
+import styles from "./ConsoleLayout.module.css";
 import DetailActions from "./DetailActions";
 import DetailChrome from "./DetailChrome";
 import DetailFacts from "./DetailFacts";
-import SimilarTitles from "./SimilarTitles";
 import {
   certificationOf,
   factsOf,
@@ -22,8 +22,8 @@ import {
   votesOf,
   yearOf,
 } from "./format";
+import SimilarTitles from "./SimilarTitles";
 import type { DetailLayoutProps } from "./types";
-import styles from "./ConsoleLayout.module.css";
 
 const MOVIE_TABS = [
   { id: "cast", label: "Cast" },
@@ -51,6 +51,8 @@ export default function ConsoleLayout({
   initialTime,
   initialSourceKey,
   initialSandbox,
+  initialSeriesProviderKey,
+  initialGlobalSandbox,
   wishlistExists,
   tabQuery,
   view,
@@ -95,6 +97,8 @@ export default function ConsoleLayout({
               initialProgress={initialTime}
               initialSourceKey={initialSourceKey}
               initialSandbox={initialSandbox}
+              initialSeriesProviderKey={initialSeriesProviderKey}
+              initialGlobalSandbox={initialGlobalSandbox}
               seasons={isTV && seasons.length ? seasons : undefined}
               runtimeMinutes={details.runtime || undefined}
               preview={preview}

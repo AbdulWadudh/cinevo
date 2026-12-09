@@ -72,6 +72,14 @@ export const PROVIDERS_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 /** Remembers the provider key the user last played on (their personal base). */
 export const LAST_PROVIDER_KEY = storageKey("lastProvider");
 
+/** Preference key for the sticky global ad-block (sandbox) mode. */
+export const GLOBAL_SANDBOX_PREF_KEY = "sandboxMode";
+
+/** Preference key for the provider picked on one title (a series or a movie). */
+export function seriesProviderPrefKey(mediaType: "movie" | "tv", mediaId: string): string {
+  return `provider:${mediaType}:${mediaId}`;
+}
+
 export interface ProvidersCache {
   version: number;
   fetchedAt: number;

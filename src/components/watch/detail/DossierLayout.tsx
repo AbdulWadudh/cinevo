@@ -1,16 +1,16 @@
-import Link from "next/link";
 import { Star } from "lucide-react";
+import Link from "next/link";
 import IframePlayer from "@/components/player/IframePlayer";
+import BlurText from "@/components/reactbits/BlurText";
+import CountUp from "@/components/reactbits/CountUp";
+import TiltedCard from "@/components/reactbits/TiltedCard";
 import CastSection from "@/components/watch/CastSection";
 import CollectionRow from "@/components/watch/CollectionRow";
 import SeasonList from "@/components/watch/SeasonList";
-import TiltedCard from "@/components/reactbits/TiltedCard";
-import BlurText from "@/components/reactbits/BlurText";
-import CountUp from "@/components/reactbits/CountUp";
 import DetailActions from "./DetailActions";
 import DetailChrome from "./DetailChrome";
 import DetailFacts from "./DetailFacts";
-import SimilarTitles from "./SimilarTitles";
+import styles from "./DossierLayout.module.css";
 import {
   certificationOf,
   factsOf,
@@ -24,8 +24,8 @@ import {
   votesOf,
   yearOf,
 } from "./format";
+import SimilarTitles from "./SimilarTitles";
 import type { DetailLayoutProps } from "./types";
-import styles from "./DossierLayout.module.css";
 
 export default function DossierLayout({
   details,
@@ -40,6 +40,8 @@ export default function DossierLayout({
   initialTime,
   initialSourceKey,
   initialSandbox,
+  initialSeriesProviderKey,
+  initialGlobalSandbox,
   wishlistExists,
   bgGradientClass,
   backButtonBorderClass,
@@ -182,6 +184,8 @@ export default function DossierLayout({
                 initialProgress={initialTime}
                 initialSourceKey={initialSourceKey}
                 initialSandbox={initialSandbox}
+                initialSeriesProviderKey={initialSeriesProviderKey}
+                initialGlobalSandbox={initialGlobalSandbox}
                 seasons={isTV && seasons.length ? seasons : undefined}
                 runtimeMinutes={details.runtime || undefined}
                 preview={preview}

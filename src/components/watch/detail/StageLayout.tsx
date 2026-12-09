@@ -1,17 +1,15 @@
-import Link from "next/link";
 import { Star } from "lucide-react";
+import Link from "next/link";
 import IframePlayer from "@/components/player/IframePlayer";
+import CountUp from "@/components/reactbits/CountUp";
+import SplitText from "@/components/reactbits/SplitText";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import CastSection from "@/components/watch/CastSection";
 import CollectionRow from "@/components/watch/CollectionRow";
 import SeasonList from "@/components/watch/SeasonList";
-import SplitText from "@/components/reactbits/SplitText";
-import CountUp from "@/components/reactbits/CountUp";
-import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import DetailActions from "./DetailActions";
 import DetailChrome from "./DetailChrome";
 import DetailFacts from "./DetailFacts";
-import SimilarTitles from "./SimilarTitles";
-import StageBackdrop from "./StageBackdrop";
 import {
   backdropUrl,
   certificationOf,
@@ -26,8 +24,10 @@ import {
   votesOf,
   yearOf,
 } from "./format";
-import type { DetailLayoutProps } from "./types";
+import SimilarTitles from "./SimilarTitles";
+import StageBackdrop from "./StageBackdrop";
 import styles from "./StageLayout.module.css";
+import type { DetailLayoutProps } from "./types";
 
 export default function StageLayout({
   details,
@@ -42,6 +42,8 @@ export default function StageLayout({
   initialTime,
   initialSourceKey,
   initialSandbox,
+  initialSeriesProviderKey,
+  initialGlobalSandbox,
   wishlistExists,
   bgGradientClass,
   backButtonBorderClass,
@@ -155,6 +157,8 @@ export default function StageLayout({
               initialProgress={initialTime}
               initialSourceKey={initialSourceKey}
               initialSandbox={initialSandbox}
+              initialSeriesProviderKey={initialSeriesProviderKey}
+              initialGlobalSandbox={initialGlobalSandbox}
               seasons={isTV && seasons.length ? seasons : undefined}
               runtimeMinutes={details.runtime || undefined}
               preview={preview}

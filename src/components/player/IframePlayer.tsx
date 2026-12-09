@@ -21,15 +21,24 @@ import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
+import { setPreference } from "@/app/actions/preferences";
 import { reportProvider } from "@/app/actions/reports";
 import { useTrailer } from "@/components/TrailerProvider";
 import {
+	getLocalGlobalSandbox,
+	getLocalSeriesProvider,
+	setLocalGlobalSandbox,
+	setLocalSeriesProvider,
+} from "@/lib/preferenceStore";
+import {
 	buildEmbedUrl,
+	GLOBAL_SANDBOX_PREF_KEY,
 	LAST_PROVIDER_KEY,
 	providerIndexFromKey,
 	SANDBOX_MODES,
 	type SandboxMode,
 	sandboxTokens,
+	seriesProviderPrefKey,
 } from "@/lib/providers";
 import { safeStorage } from "@/lib/safeStorage";
 import { useProviders } from "@/lib/useProviders";
@@ -54,6 +63,10 @@ interface IframePlayerProps {
 	initialSourceKey?: string;
 	/** Explicit `?sandbox=` mode; when absent we use the provider's configured mode. */
 	initialSandbox?: SandboxMode;
+	/** Signed-in server record: the provider picked for this series/movie. */
+	initialSeriesProviderKey?: string;
+	/** Signed-in server record: the sticky global ad-block mode. */
+	initialGlobalSandbox?: SandboxMode;
 	seasons?: SeasonInfo[];
 	runtimeMinutes?: number;
 	/** `?preview=1` — play normally, but keep it out of the watch history. */
@@ -283,6 +296,8 @@ export default function IframePlayer({
 	initialProgress = 0,
 	initialSourceKey,
 	initialSandbox,
+	initialSeriesProviderKey,
+	initialGlobalSandbox,
 	seasons = [],
 	runtimeMinutes,
 	preview = false,
@@ -304,7 +319,7 @@ export default function IframePlayer({
 	const [currentEpisode, setCurrentEpisode] = useState(initialEpisode);
 	const [anyDropdownOpen, setAnyDropdownOpen] = useState(false);
 	const [sandboxMode, setSandboxMode] = useState<SandboxMode>(
-		initialSandbox ?? "balanced",
+		initialSandbox ?? initialGlobalSandbox ?? "balanced",
 	);
 	const [reported, setReported] = useState(false);
 	const [noticeDismissed, setNoticeDismissed] = useState(false);
@@ -312,19 +327,49 @@ export default function IframePlayer({
 	// True once the user manually cycles the sandbox — stops us from auto-syncing
 	// it back to the provider's configured mode.
 	const sandboxTouchedRef = useRef(false);
+	const hasGlobalSandboxRef = useRef(initialGlobalSandbox != null);
 
 	// Once providers arrive, pick the initial source: an explicit ?source= wins,
-	// otherwise fall back to the user's last-used provider, then the admin default.
+	// then the server series record, the local series record, the last-used
+	// provider, then the admin default.
 	useEffect(() => {
 		if (providersLoading || providers.length === 0 || initializedRef.current)
 			return;
 		initializedRef.current = true;
-		const lastKey = (() => {
-			return safeStorage.get(LAST_PROVIDER_KEY) ?? undefined;
-		})();
-		const idx = providerIndexFromKey(providers, initialSourceKey ?? lastKey);
+		if (
+			initialSeriesProviderKey &&
+			providers.some((p) => p.key === initialSeriesProviderKey)
+		) {
+			setLocalSeriesProvider(mediaType, mediaId, initialSeriesProviderKey);
+		}
+		const localSeriesKey = getLocalSeriesProvider(mediaType, mediaId);
+		const lastKey = safeStorage.get(LAST_PROVIDER_KEY) ?? undefined;
+		const idx = providerIndexFromKey(
+			providers,
+			initialSourceKey ?? initialSeriesProviderKey ?? localSeriesKey ?? lastKey,
+		);
 		setSelectedProvider(idx);
-	}, [providersLoading, providers, initialSourceKey, initialSandbox]);
+		if (!initialSandbox && initialGlobalSandbox) {
+			setLocalGlobalSandbox(initialGlobalSandbox);
+		}
+		if (!initialSandbox && !initialGlobalSandbox) {
+			const localGlobal = getLocalGlobalSandbox();
+			if (localGlobal) {
+				sandboxTouchedRef.current = true;
+				hasGlobalSandboxRef.current = true;
+				queueMicrotask(() => setSandboxMode(localGlobal));
+			}
+		}
+	}, [
+		providersLoading,
+		providers,
+		initialSourceKey,
+		initialSandbox,
+		initialSeriesProviderKey,
+		initialGlobalSandbox,
+		mediaType,
+		mediaId,
+	]);
 
 	const activeProvider = providers[selectedProvider];
 
@@ -332,7 +377,13 @@ export default function IframePlayer({
 	// unless the URL pinned a mode or the user manually changed it this session.
 	// This re-applies even after a provider refresh (so admin edits take effect).
 	useEffect(() => {
-		if (!activeProvider || initialSandbox || sandboxTouchedRef.current) return;
+		if (
+			!activeProvider ||
+			initialSandbox ||
+			sandboxTouchedRef.current ||
+			hasGlobalSandboxRef.current
+		)
+			return;
 		setSandboxMode(activeProvider.sandboxMode);
 	}, [activeProvider, initialSandbox]);
 
@@ -568,16 +619,24 @@ export default function IframePlayer({
 	const handleProviderChange = useCallback(
 		(v: number) => {
 			setSelectedProvider(v);
-			// Remember this as the user's base provider for future visits.
-			if (providers[v]) safeStorage.set(LAST_PROVIDER_KEY, providers[v].key);
-			// Follow the newly-selected provider's configured sandbox mode.
-			sandboxTouchedRef.current = false;
-			const mode = providers[v]?.sandboxMode ?? "balanced";
-			setSandboxMode(mode);
+			const chosen = providers[v];
+			if (chosen && !preview) {
+				safeStorage.set(LAST_PROVIDER_KEY, chosen.key);
+				setLocalSeriesProvider(mediaType, mediaId, chosen.key);
+				setPreference(seriesProviderPrefKey(mediaType, mediaId), chosen.key).catch(
+					(err) => console.error("Failed to save series provider preference:", err),
+				);
+			}
+			const providerMode = chosen?.sandboxMode ?? "balanced";
+			const effectiveMode = hasGlobalSandboxRef.current ? sandboxMode : providerMode;
+			if (!hasGlobalSandboxRef.current) {
+				sandboxTouchedRef.current = false;
+				setSandboxMode(providerMode);
+			}
 			reload();
-			router.replace(buildUrl({ source: v, sandbox: mode }), { scroll: false });
+			router.replace(buildUrl({ source: v, sandbox: effectiveMode }), { scroll: false });
 		},
-		[providers, reload, router, buildUrl],
+		[providers, reload, router, buildUrl, preview, mediaType, mediaId, sandboxMode],
 	);
 
 	// Direct sandbox-mode pick (manual override — stops auto-sync to provider).
@@ -585,11 +644,18 @@ export default function IframePlayer({
 		(mode: SandboxMode) => {
 			if (mode === sandboxMode) return;
 			sandboxTouchedRef.current = true;
+			hasGlobalSandboxRef.current = true;
+			if (!preview) {
+				setLocalGlobalSandbox(mode);
+				setPreference(GLOBAL_SANDBOX_PREF_KEY, mode).catch((err) =>
+					console.error("Failed to save global sandbox preference:", err),
+				);
+			}
 			setSandboxMode(mode);
 			reload();
 			router.replace(buildUrl({ sandbox: mode }), { scroll: false });
 		},
-		[sandboxMode, reload, router, buildUrl],
+		[sandboxMode, reload, router, buildUrl, preview],
 	);
 
 	const toggleFullscreen = () => {

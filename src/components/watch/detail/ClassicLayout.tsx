@@ -1,13 +1,13 @@
-import Link from "next/link";
 import { Star } from "lucide-react";
+import Link from "next/link";
 import IframePlayer from "@/components/player/IframePlayer";
 import CastSection from "@/components/watch/CastSection";
 import CollectionRow from "@/components/watch/CollectionRow";
 import SeasonList from "@/components/watch/SeasonList";
 import DetailActions from "./DetailActions";
 import DetailChrome from "./DetailChrome";
-import SimilarTitles from "./SimilarTitles";
 import { fullDateOf, runtimeOf, titleOf } from "./format";
+import SimilarTitles from "./SimilarTitles";
 import type { DetailLayoutProps } from "./types";
 
 export default function ClassicLayout({
@@ -23,6 +23,8 @@ export default function ClassicLayout({
   initialTime,
   initialSourceKey,
   initialSandbox,
+  initialSeriesProviderKey,
+  initialGlobalSandbox,
   wishlistExists,
   bgGradientClass,
   backButtonBorderClass,
@@ -59,6 +61,8 @@ export default function ClassicLayout({
           initialProgress={initialTime}
           initialSourceKey={initialSourceKey}
           initialSandbox={initialSandbox}
+          initialSeriesProviderKey={initialSeriesProviderKey}
+          initialGlobalSandbox={initialGlobalSandbox}
           seasons={isTV && seasons.length ? seasons : undefined}
           runtimeMinutes={details.runtime || undefined}
           preview={preview}
