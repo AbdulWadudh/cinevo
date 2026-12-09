@@ -18,10 +18,28 @@ model Profile {
   createdAt     DateTime        @default(now())
   updatedAt     DateTime        @updatedAt
   watchProgress WatchProgress[]
+  userPreferences UserPreference[]
   wishlists     Wishlist[]
   ratings       Rating[]
   pushSubs      PushSubscription[]
   radioFavorites RadioFavorite[]
+}
+
+// A per-user preference as a key-value pair (e.g. "provider:tv:5920" -> the
+// provider key picked for that series, "sandboxMode" -> the global ad-block
+// mode). One generic table serves every future per-user preference instead of
+// a dedicated table per feature.
+model UserPreference {
+  id        String   @id @default(uuid())
+  profileId String
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  key       String
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@unique([profileId, key])
+  @@index([profileId])
 }
 
 // A browser Web Push subscription (one per device/browser the user enables).

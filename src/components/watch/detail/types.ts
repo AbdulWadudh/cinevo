@@ -18,6 +18,8 @@ export interface DetailLayoutProps {
   initialTime: number;
   initialSourceKey?: string;
   initialSandbox?: "strict" | "balanced" | "off";
+  initialSeriesProviderKey?: string;
+  initialGlobalSandbox?: "strict" | "balanced" | "off";
   wishlistExists: boolean;
   tabQuery: string;
   view: string;

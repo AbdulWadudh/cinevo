@@ -1,23 +1,26 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React from "react";
+
+import { Film } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Film } from "lucide-react";
-import { tmdb } from "@/lib/tmdb";
-import RadioAutoPause from "@/components/watch/RadioAutoPause";
-import IframePlayer from "@/components/player/IframePlayer";
-import TrackWatch from "@/components/watch/TrackWatch";
+import React from "react";
+import { getPreferences } from "@/app/actions/preferences";
 import { getSingleWatchProgress } from "@/app/actions/progress";
 import { checkWishlistStatus } from "@/app/actions/wishlist";
 import DetailPage, { type DetailVariant } from "@/components/experience/DetailPage";
+import IframePlayer from "@/components/player/IframePlayer";
 import {
   ClassicLayout,
   ConsoleLayout,
   DossierLayout,
   StageLayout,
 } from "@/components/watch/detail";
-import { getActiveThemeState } from "@/lib/theme/active";
+import RadioAutoPause from "@/components/watch/RadioAutoPause";
+import TrackWatch from "@/components/watch/TrackWatch";
 import { site } from "@/config";
+import { GLOBAL_SANDBOX_PREF_KEY, seriesProviderPrefKey } from "@/lib/providers";
+import { getActiveThemeState } from "@/lib/theme/active";
+import { tmdb } from "@/lib/tmdb";
 
 interface PageProps {
   params: Promise<{ type: string; id: string }>;
@@ -100,6 +103,7 @@ export default async function WatchPage({ params, searchParams }: PageProps) {
     wishlistRes,
     watchProviders,
     themeState,
+    prefsRes,
   ] = await Promise.all([
     tmdb.getDetails(id, mediaType),
     tmdb.getSimilar(id, mediaType),
@@ -107,7 +111,16 @@ export default async function WatchPage({ params, searchParams }: PageProps) {
     checkWishlistStatus(id, mediaType),
     tmdb.getWatchProviders(id, mediaType, isTV ? season : undefined),
     getActiveThemeState(),
+    getPreferences([seriesProviderPrefKey(mediaType, id), GLOBAL_SANDBOX_PREF_KEY]),
   ]);
+
+  const savedPrefs = prefsRes.success && prefsRes.data ? prefsRes.data : {};
+  const initialSeriesProviderKey = savedPrefs[seriesProviderPrefKey(mediaType, id)];
+  const savedSandbox = savedPrefs[GLOBAL_SANDBOX_PREF_KEY];
+  const initialGlobalSandbox: "strict" | "balanced" | "off" | undefined =
+    savedSandbox === "strict" || savedSandbox === "balanced" || savedSandbox === "off"
+      ? savedSandbox
+      : undefined;
 
   if (!details) {
     return (
@@ -206,6 +219,8 @@ export default async function WatchPage({ params, searchParams }: PageProps) {
           initialProgress={initialTime}
           initialSourceKey={initialSourceKey}
           initialSandbox={initialSandbox}
+          initialSeriesProviderKey={initialSeriesProviderKey}
+          initialGlobalSandbox={initialGlobalSandbox}
           seasons={isTV && details.seasons ? (details.seasons as any[]).filter((s: any) => s.season_number > 0) : undefined}
           runtimeMinutes={details.runtime || undefined}
           preview={preview}
@@ -230,6 +245,8 @@ export default async function WatchPage({ params, searchParams }: PageProps) {
       initialTime={initialTime}
       initialSourceKey={initialSourceKey}
       initialSandbox={initialSandbox}
+      initialSeriesProviderKey={initialSeriesProviderKey}
+      initialGlobalSandbox={initialGlobalSandbox}
       wishlistExists={wishlistRes.exists}
       tabQuery={tabQuery}
       view={search.view ?? "story"}
