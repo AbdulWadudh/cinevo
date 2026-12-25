@@ -1,4 +1,4 @@
-const name = "Cinevo - KSeventy9";
+const name = "KSeventy9";
 const slug = "cinevo";
 const emailDomain = "k79.space";
 const copyrightYear = 2026;
