@@ -6,7 +6,7 @@ import CollectionRow from "@/components/watch/CollectionRow";
 import SeasonList from "@/components/watch/SeasonList";
 import DetailActions from "./DetailActions";
 import DetailChrome from "./DetailChrome";
-import { fullDateOf, runtimeOf, titleOf } from "./format";
+import { fullDateOf, imdbIdOf, runtimeOf, titleOf } from "./format";
 import SimilarTitles from "./SimilarTitles";
 import type { DetailLayoutProps } from "./types";
 
@@ -53,6 +53,7 @@ export default function ClassicLayout({
       <section className="relative z-20 w-full px-3 pt-16 sm:px-6 md:px-12 md:pt-18" data-sketch-player-section="">
         <IframePlayer
           mediaId={mediaId}
+          imdbId={imdbIdOf(details)}
           mediaType={mediaType}
           title={title}
           posterPath={details.backdrop_path || details.poster_path || undefined}

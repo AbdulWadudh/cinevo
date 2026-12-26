@@ -5,6 +5,7 @@ import { getOrCreateProfile } from "@/lib/auth";
 import { revalidatePath } from "next/cache";
 import {
   DEFAULT_PROVIDERS,
+  normalizeProviderIdType,
   normalizeSandboxMode,
   type PlayerProvider,
   type ProviderInput,
@@ -18,6 +19,7 @@ function toProvider(s: {
   sub: string | null;
   movieUrl: string;
   tvUrl: string;
+  idType: string;
   sandboxMode: string;
   enabled: boolean;
   isDefault: boolean;
@@ -30,6 +32,7 @@ function toProvider(s: {
     sub: s.sub,
     movieUrl: s.movieUrl,
     tvUrl: s.tvUrl,
+    idType: normalizeProviderIdType(s.idType),
     sandboxMode: normalizeSandboxMode(s.sandboxMode),
     enabled: s.enabled,
     isDefault: s.isDefault,
@@ -93,6 +96,7 @@ function normalize(input: ProviderInput) {
     sub: input.sub?.trim() || null,
     movieUrl: input.movieUrl.trim(),
     tvUrl: input.tvUrl.trim(),
+    idType: normalizeProviderIdType(input.idType),
     sandboxMode: normalizeSandboxMode(input.sandboxMode),
     enabled: !!input.enabled,
     isDefault: !!input.isDefault,

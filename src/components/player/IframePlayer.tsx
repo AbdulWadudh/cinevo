@@ -53,6 +53,8 @@ interface SeasonInfo {
 
 interface IframePlayerProps {
 	mediaId: string;
+	/** Title's IMDb id when TMDB details carry it; used by IMDb-id providers. */
+	imdbId?: string;
 	mediaType: "movie" | "tv";
 	title: string;
 	posterPath?: string;
@@ -288,6 +290,7 @@ function CustomDropdown({
 /* ─── Main Player ───────────────────────────────────────────── */
 export default function IframePlayer({
 	mediaId,
+	imdbId,
 	mediaType,
 	title,
 	posterPath,
@@ -677,6 +680,7 @@ export default function IframePlayer({
 			currentSeason,
 			currentEpisode,
 			initialProgress,
+			imdbId,
 		);
 
 		// If there is progress and the url template doesn't naturally support {progress},

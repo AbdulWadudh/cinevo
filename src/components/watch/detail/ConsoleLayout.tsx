@@ -13,6 +13,7 @@ import DetailFacts from "./DetailFacts";
 import {
   certificationOf,
   factsOf,
+  imdbIdOf,
   keywordsOf,
   linksOf,
   runtimeOf,
@@ -89,6 +90,7 @@ export default function ConsoleLayout({
           <div className={styles.player}>
             <IframePlayer
               mediaId={mediaId}
+              imdbId={imdbIdOf(details)}
               mediaType={mediaType}
               title={title}
               posterPath={details.backdrop_path || details.poster_path || undefined}

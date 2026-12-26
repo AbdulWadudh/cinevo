@@ -14,6 +14,7 @@ import styles from "./DossierLayout.module.css";
 import {
   certificationOf,
   factsOf,
+  imdbIdOf,
   keywordsOf,
   linksOf,
   posterUrl,
@@ -176,6 +177,7 @@ export default function DossierLayout({
             <div className={styles.player}>
               <IframePlayer
                 mediaId={mediaId}
+                imdbId={imdbIdOf(details)}
                 mediaType={mediaType}
                 title={title}
                 posterPath={details.backdrop_path || details.poster_path || undefined}

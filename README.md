@@ -91,8 +91,9 @@ Releases, Popular TV, Top Rated, studio collections and regional cinema, each wi
 Load More; hover previews with backdrop, score, cast and wishlist actions, plus a second-level
 cast preview; search, filters, "Because you watched…", Daily Five and a personal hub.
 
-**Watch** — multi-provider player that remembers your source per series, plus a global
-ad-block mode (Balanced/Strict/Off) that sticks across titles until you change it, season/episode pickers,
+**Watch** — multi-provider player (sources resolve `{id}` to a TMDB id by default or an IMDb
+id per source) that remembers your source per series, plus a global ad-block mode
+(Balanced/Strict/Off) that sticks across titles until you change it, season/episode pickers,
 prev/next episode, broken-provider reports, hotkeys (`F` fullscreen, `T` trailer, `P` provider,
 `S` sandbox, `Shift + ←/→` episodes), and four details layouts: Classic, Stage, Dossier and
 Console.
@@ -110,8 +111,7 @@ tokens, fonts, radius, elevation, detail layout, card effect (a decayed accent e
 hero carousel (standard or a CardSwap deck); PWA, Web Push, TV D-pad spatial navigation, themed
 toasts and loaders, per-title share cards, and `prefers-reduced-motion` support.
 
-**Admin** — overview dashboard, provider management, report triage, and radio catalogue
-moderation.
+**Admin** — overview dashboard, provider management (including a per-source TMDB/IMDb id type toggle), report triage, and radio catalogue moderation.
 
 ## 🐳 Deploy
 

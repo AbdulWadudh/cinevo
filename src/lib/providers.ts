@@ -33,6 +33,15 @@ export function normalizeSandboxMode(v: unknown): SandboxMode {
   return v === "strict" || v === "balanced" || v === "off" ? v : "balanced";
 }
 
+export type ProviderIdType = "tmdb" | "imdb";
+
+export const PROVIDER_ID_TYPES: ProviderIdType[] = ["tmdb", "imdb"];
+
+/** Which id a provider template's {id} resolves to; defaults to TMDB. */
+export function normalizeProviderIdType(v: unknown): ProviderIdType {
+  return v === "imdb" ? "imdb" : "tmdb";
+}
+
 export interface PlayerProvider {
   id: string;
   key: string;
@@ -40,6 +49,7 @@ export interface PlayerProvider {
   sub: string | null;
   movieUrl: string;
   tvUrl: string;
+  idType: ProviderIdType;
   sandboxMode: SandboxMode;
   enabled: boolean;
   isDefault: boolean;
@@ -53,6 +63,7 @@ export type ProviderInput = {
   sub?: string | null;
   movieUrl: string;
   tvUrl: string;
+  idType: ProviderIdType;
   sandboxMode: SandboxMode;
   enabled: boolean;
   isDefault: boolean;
@@ -66,7 +77,7 @@ export type ProviderInput = {
    stale and re-fetched. The in-app "refresh" button clears the cache
    regardless of age. */
 export const PROVIDERS_CACHE_KEY = storageKey("providers:v1");
-export const PROVIDERS_CACHE_VERSION = 3;
+export const PROVIDERS_CACHE_VERSION = 4;
 export const PROVIDERS_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 
 /** Remembers the provider key the user last played on (their personal base). */
@@ -89,16 +100,18 @@ export interface ProvidersCache {
 /** Fill a provider URL template for a given title. Supports an optional
  * {progress} placeholder (resume point, in seconds) for providers that accept it. */
 export function buildEmbedUrl(
-  provider: Pick<PlayerProvider, "movieUrl" | "tvUrl">,
+  provider: Pick<PlayerProvider, "movieUrl" | "tvUrl" | "idType">,
   mediaId: string,
   mediaType: "movie" | "tv",
   season?: number,
   episode?: number,
-  progress?: number
+  progress?: number,
+  imdbId?: string | null
 ): string {
   const template = mediaType === "tv" ? provider.tvUrl : provider.movieUrl;
+  const id = provider.idType === "imdb" && imdbId ? imdbId : String(mediaId);
   return template
-    .replaceAll("{id}", String(mediaId))
+    .replaceAll("{id}", id)
     .replaceAll("{season}", String(season ?? 1))
     .replaceAll("{episode}", String(episode ?? 1))
     .replaceAll("{progress}", String(Math.max(0, Math.floor(progress ?? 0))));
@@ -120,55 +133,59 @@ export function providerIndexFromKey(providers: { key: string; isDefault?: boole
 /** Seed data inserted on first run when the Source table is empty. */
 export const DEFAULT_PROVIDERS: Omit<PlayerProvider, "id">[] = [
   {
-    key: "cinesrc", label: "CineSrc", sub: "Server Alpha", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 3,
+    key: "cinesrc", label: "CineSrc", sub: "Server Alpha", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 3,
     movieUrl: "https://cinesrc.st/embed/movie/{id}", tvUrl: "https://cinesrc.st/embed/tv/{id}?s={season}&e={episode}"
   },
   {
-    key: "vidcore", label: "VidCore", sub: "Server Beta", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 1,
+    key: "vidcore", label: "VidCore", sub: "Server Beta", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 1,
     movieUrl: "https://vidcore.net/movie/{id}", tvUrl: "https://vidcore.net/tv/{id}/{season}/{episode}"
   },
   {
-    key: "lordflix", label: "LordFlix", sub: "Server Gamma", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 2,
+    key: "lordflix", label: "LordFlix", sub: "Server Gamma", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 2,
     movieUrl: "https://lordflix.org/watch/movie/{id}", tvUrl: "https://lordflix.org/watch/tv/{id}/{season}/{episode}"
   },
   {
-    key: "videasy", label: "Videasy", sub: "Server Delta", sandboxMode: "balanced", enabled: true, isDefault: true, sortOrder: 1,
+    key: "videasy", label: "Videasy", sub: "Server Delta", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: true, sortOrder: 1,
     movieUrl: "https://player.videasy.net/movie/{id}", tvUrl: "https://player.videasy.net/tv/{id}/{season}/{episode}"
   },
   {
-    key: "vidlink", label: "VidLink", sub: "Server Echo", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 4,
+    key: "vidlink", label: "VidLink", sub: "Server Echo", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 4,
     movieUrl: "https://vidlink.pro/movie/{id}", tvUrl: "https://vidlink.pro/tv/{id}/{season}/{episode}"
   },
   {
-    key: "vixsrc", label: "VixSrc", sub: "Server Foxtrot", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 5,
+    key: "vixsrc", label: "VixSrc", sub: "Server Foxtrot", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 5,
     movieUrl: "https://vixsrc.to/movie/{id}", tvUrl: "https://vixsrc.to/tv/{id}/{season}/{episode}"
   },
   {
-    key: "vidfast", label: "VidFast", sub: "Server Golf", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 6,
+    key: "vidfast", label: "VidFast", sub: "Server Golf", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 6,
     movieUrl: "https://vidfast.pro/movie/{id}", tvUrl: "https://vidfast.pro/tv/{id}/{season}/{episode}"
   },
   {
-    key: "toustream", label: "TouStream", sub: "Server Hotel", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 7,
+    key: "toustream", label: "TouStream", sub: "Server Hotel", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 7,
     movieUrl: "https://toustream.xyz/tou/movie/{id}", tvUrl: "https://toustream.xyz/tou/tv/{id}/{season}/{episode}"
   },
   {
-    key: "vidzee", label: "VidZee", sub: "Server India", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 8,
+    key: "vidzee", label: "VidZee", sub: "Server India", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 8,
     movieUrl: "https://player.vidzee.wtf/embed/movie/{id}", tvUrl: "https://player.vidzee.wtf/embed/tv/{id}/{season}/{episode}"
   },
   {
-    key: "vidsrc", label: "VidSrc", sub: "Server Juliett", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 9,
+    key: "vidsrc", label: "VidSrc", sub: "Server Juliett", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 9,
     movieUrl: "https://vidsrc.cc/v2/embed/movie/{id}", tvUrl: "https://vidsrc.cc/v2/embed/tv/{id}/{season}/{episode}"
   },
   {
-    key: "vidnest", label: "VidNest", sub: "Server Kilo", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 10,
+    key: "vidnest", label: "VidNest", sub: "Server Kilo", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 10,
     movieUrl: "https://vidnest.fun/movie/{id}", tvUrl: "https://vidnest.fun/tv/{id}/{season}/{episode}"
   },
   {
-    key: "thisiscinema", label: "ThisIsCinema", sub: "Server Lima", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 11,
+    key: "thisiscinema", label: "ThisIsCinema", sub: "Server Lima", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 11,
     movieUrl: "https://thisiscinema.pages.dev/?version=v5&type=movie&id={id}", tvUrl: "https://thisiscinema.pages.dev/?version=v5&type=tv&id={id}&season={season}&episode={episode}"
   },
   {
-    key: "primewire", label: "PrimeWire", sub: "Server Mike", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 12,
+    key: "primewire", label: "PrimeWire", sub: "Server Mike", idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 12,
     movieUrl: "https://primewire.mov/embed/movie?tmdb={id}", tvUrl: "https://primewire.mov/embed/tv?tmdb={id}&season={season}&episode={episode}"
+  },
+  {
+    key: "hdplay4u", label: "HDPlay4u", sub: "Server November", idType: "imdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 13,
+    movieUrl: "https://hdplay4u.net/watch/{id}", tvUrl: "https://hdplay4u.net/series/{id}/s-{season}/ep-{episode}"
   },
 ];

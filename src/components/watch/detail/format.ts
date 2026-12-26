@@ -125,9 +125,13 @@ export function factsOf(details: TMDBDetails, isTV: boolean): DetailFact[] {
   return facts;
 }
 
+export function imdbIdOf(details: TMDBDetails): string | undefined {
+  return details.imdb_id || details.external_ids?.imdb_id || undefined;
+}
+
 export function linksOf(details: TMDBDetails): DetailLink[] {
   const links: DetailLink[] = [];
-  const imdb = details.imdb_id || details.external_ids?.imdb_id;
+  const imdb = imdbIdOf(details);
   if (imdb) links.push({ label: "IMDb", href: `https://www.imdb.com/title/${imdb}/` });
   if (details.homepage) links.push({ label: "Official site", href: details.homepage });
   return links;

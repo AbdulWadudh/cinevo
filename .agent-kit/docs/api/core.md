@@ -58,14 +58,18 @@ export type SandboxMode = "strict" | "balanced" | "off";
 export const SANDBOX_MODES: SandboxMode[];
 export function sandboxTokens(mode: SandboxMode): string | null;
 export function normalizeSandboxMode(v: unknown): SandboxMode;
-export interface PlayerProvider { id: string; key: string; name: string; movieUrl: string; tvUrl: string; /* ... */ }
+export type ProviderIdType = "tmdb" | "imdb";
+export const PROVIDER_ID_TYPES: ProviderIdType[];
+export function normalizeProviderIdType(v: unknown): ProviderIdType;
+export interface PlayerProvider { id: string; key: string; label: string; movieUrl: string; tvUrl: string; idType: ProviderIdType; sandboxMode: SandboxMode; /* ... */ }
 export function buildEmbedUrl(
-  provider: Pick<PlayerProvider, "movieUrl" | "tvUrl">,
+  provider: Pick<PlayerProvider, "movieUrl" | "tvUrl" | "idType">,
   mediaId: string,
   mediaType: "movie" | "tv",
   season?: number,
   episode?: number,
   progress?: number,
+  imdbId?: string | null,
 ): string;
 export function providerIndexFromKey(providers: { key: string; isDefault?: boolean }[], key?: string): number;
 export const DEFAULT_PROVIDERS: Omit<PlayerProvider, "id">[];

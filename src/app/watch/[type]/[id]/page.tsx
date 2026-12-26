@@ -13,6 +13,7 @@ import {
   ClassicLayout,
   ConsoleLayout,
   DossierLayout,
+  imdbIdOf,
   StageLayout,
 } from "@/components/watch/detail";
 import RadioAutoPause from "@/components/watch/RadioAutoPause";
@@ -211,6 +212,7 @@ export default async function WatchPage({ params, searchParams }: PageProps) {
         />
         <IframePlayer
           mediaId={id}
+          imdbId={imdbIdOf(details)}
           mediaType={mediaType}
           title={details.title || details.name || ""}
           posterPath={details.backdrop_path || details.poster_path || undefined}

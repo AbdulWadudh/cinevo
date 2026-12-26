@@ -12,15 +12,16 @@ import {
   createProvider, updateProvider, deleteProvider, reorderProviders, setDefaultProvider,
 } from "@/app/actions/providers";
 import type { PlayerProvider, ProviderInput, SandboxMode } from "@/lib/providers";
-import { SANDBOX_MODES } from "@/lib/providers";
+import { PROVIDER_ID_TYPES, SANDBOX_MODES } from "@/lib/providers";
 import { clearProvidersCache } from "@/lib/useProviders";
 
 const emptyForm: ProviderInput = {
   key: "", label: "", sub: "", movieUrl: "", tvUrl: "",
-  sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 0,
+  idType: "tmdb", sandboxMode: "balanced", enabled: true, isDefault: false, sortOrder: 0,
 };
 
 const SB_LABEL: Record<SandboxMode, string> = { balanced: "Balanced", strict: "Strict", off: "Off" };
+const ID_TYPE_LABEL = { tmdb: "TMDB", imdb: "IMDb" } as const;
 
 const inputCls =
   "w-full bg-bg/60 border border-white/[0.08] rounded-lg px-3 py-2 text-sm text-fg placeholder-muted outline-none focus:border-accent/60 transition-colors";
@@ -68,7 +69,7 @@ export default function ProviderAdmin({ providers, setProviders, ref }: Provider
   const openEdit = (p: PlayerProvider) => {
     setForm({
       key: p.key, label: p.label, sub: p.sub ?? "", movieUrl: p.movieUrl,
-      tvUrl: p.tvUrl, sandboxMode: p.sandboxMode, enabled: p.enabled,
+      tvUrl: p.tvUrl, idType: p.idType, sandboxMode: p.sandboxMode, enabled: p.enabled,
       isDefault: p.isDefault, sortOrder: p.sortOrder,
     });
     setError(null);
@@ -195,6 +196,26 @@ export default function ProviderAdmin({ providers, setProviders, ref }: Provider
               onChange={(e) => set("tvUrl", e.target.value)} />
             <p className="text-[10px] text-muted mt-1.5">
               Placeholders: <code className="text-accent">{"{id}"}</code>, <code className="text-accent">{"{season}"}</code>, <code className="text-accent">{"{episode}"}</code>, <code className="text-accent">{"{progress}"}</code>. Pick an ad-block mode below — <b>Balanced</b> blocks pop-ups/redirects while playing on most providers; <b>Off</b> only if the provider refuses to load.
+            </p>
+          </div>
+          <div className="sm:col-span-2">
+            <label className={labelCls}>ID type</label>
+            <div className="inline-flex items-center rounded-lg border border-white/10 overflow-hidden">
+              {PROVIDER_ID_TYPES.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => set("idType", t)}
+                  className={`px-3 py-2 text-xs font-bold transition-all cursor-pointer ${form.idType === t
+                    ? "bg-accent/20 text-accent"
+                    : "text-muted hover:text-fg hover:bg-surface-hover"}`}
+                >
+                  {ID_TYPE_LABEL[t]}
+                </button>
+              ))}
+            </div>
+            <p className="text-[10px] text-muted mt-1.5">
+              What <code className="text-accent">{"{id}"}</code> resolves to. <b>TMDB</b> is the default; pick <b>IMDb</b> for sources that use the title&rsquo;s IMDb id.
             </p>
           </div>
           <div>
@@ -359,7 +380,8 @@ function ProviderRow({
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-sm font-bold text-fg">{p.label}</span>
-              <span className="text-[10px] font-mono text-muted bg-white/[0.05] px-1.5 py-0.5 rounded">{p.key}</span>
+              <span className="text-[10px] font-mono text-muted bg-white/5 px-1.5 py-0.5 rounded">{p.key}</span>
+              <span className="text-[10px] font-mono text-muted bg-white/5 px-1.5 py-0.5 rounded">{ID_TYPE_LABEL[p.idType]}</span>
               {p.isDefault && (
                 <span className="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-widest text-gold bg-gold/10 border border-gold/25 px-1.5 py-0.5 rounded">
                   <Star className="w-2.5 h-2.5 fill-gold" /> Default
