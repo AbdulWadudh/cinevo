@@ -199,8 +199,6 @@ export async function syncWatchProgress(entries: WatchProgressInput[]) {
       })
     );
 
-    revalidatePath("/");
-    revalidatePath("/history");
     return { success: true, count: entries.length };
   } catch (error) {
     console.error("Failed to sync watch progress:", error);

@@ -320,6 +320,10 @@ export default function IframePlayer({
 	const [isLoading, setIsLoading] = useState(false);
 	const [currentSeason, setCurrentSeason] = useState(initialSeason);
 	const [currentEpisode, setCurrentEpisode] = useState(initialEpisode);
+	const [resumeProgress, setResumeProgress] = useState(initialProgress);
+	const episodeIdentityRef = useRef(
+		`${mediaId}:${mediaType}:${initialSeason}:${initialEpisode}`,
+	);
 	const [anyDropdownOpen, setAnyDropdownOpen] = useState(false);
 	const [sandboxMode, setSandboxMode] = useState<SandboxMode>(
 		initialSandbox ?? initialGlobalSandbox ?? "balanced",
@@ -375,6 +379,13 @@ export default function IframePlayer({
 	]);
 
 	const activeProvider = providers[selectedProvider];
+
+	useEffect(() => {
+		const identity = `${mediaId}:${mediaType}:${initialSeason}:${initialEpisode}`;
+		if (episodeIdentityRef.current === identity) return;
+		episodeIdentityRef.current = identity;
+		setResumeProgress(initialProgress);
+	}, [mediaId, mediaType, initialSeason, initialEpisode, initialProgress]);
 
 	// Keep the sandbox mode in sync with the active provider's configured mode —
 	// unless the URL pinned a mode or the user manually changed it this session.
@@ -679,24 +690,24 @@ export default function IframePlayer({
 			mediaType,
 			currentSeason,
 			currentEpisode,
-			initialProgress,
+			resumeProgress,
 			imdbId,
 		);
 
 		// If there is progress and the url template doesn't naturally support {progress},
 		// append vendor-specific parameters to resume playback.
 		if (
-			initialProgress > 0 &&
+			resumeProgress > 0 &&
 			!activeProvider.movieUrl.includes("{progress}") &&
 			!activeProvider.tvUrl.includes("{progress}")
 		) {
 			const separator = url.includes("?") ? "&" : "?";
 			if (activeProvider.key.includes("vidlink")) {
-				url = `${url}${separator}start=${initialProgress}`;
+				url = `${url}${separator}start=${resumeProgress}`;
 			} else if (activeProvider.key.includes("vidsrc")) {
-				url = `${url}${separator}t=${initialProgress}`;
+				url = `${url}${separator}t=${resumeProgress}`;
 			} else {
-				url = `${url}${separator}start=${initialProgress}`;
+				url = `${url}${separator}start=${resumeProgress}`;
 			}
 		}
 		return url;
